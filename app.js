@@ -2,7 +2,7 @@
 /* ພຸດທະສາສນາ / พุทธสาสนา — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.27-56';
+const VER = '2026.12.27-57';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -152,7 +152,7 @@ Object.assign(L.lo, { dnDhamma:'ທັມມະວັນນີ້', dnSpecial:'�
   rdHead:'ໝວດໝູ່', rdCount:'{n} ລາຍການ', rdAddCat:'ເພີ່ມໝວດ', rdEditCat:'ແກ້ໄຂໝວດ', rdCatName:'ຊື່ໝວດ', rdCatSub:'ຄຳອະທິບາຍສັ້ນ', rdCatIc:'ໄອຄອນ', rdCatCol:'ສີ', rdDelCat:'ລົບໝວດນີ້', rdDelCatW:'ລົບໝວດນີ້ ແລະ ບົດອ່ານທັງໝົດ {n} ລາຍການບໍ?',
   rdAddItem:'ເພີ່ມບົດອ່ານ', rdEditItem:'ແກ້ໄຂບົດອ່ານ', rdItemTitle:'ຫົວຂໍ້ບົດອ່ານ', rdItemBody:'ເນື້ອໃນ (ຮັກສາການຂຶ້ນແຖວໃໝ່)', rdItemMins:'ເວລາອ່ານ (ນາທີ, ບໍ່ໃສ່ = ຄຳນວນເອງ)', rdItemCat:'ໝວດໝູ່', rdEmpty:'ຍັງບໍ່ມີບົດອ່ານໃນໝວດນີ້', rdNoFav:'ຍັງບໍ່ມີລາຍການທີ່ມັກໃນໝວດນີ້', rdMin:'ນາທີ', rdNew:'NEW', rdSearchPh:'ຄົ້ນຫາບົດອ່ານ…',
   rdLight:'ສະຫວ່າງ', rdSepia:'ເຫຼືອງ', rdDark:'ມືດ', rdAuto:'ເລື່ອນອັດຕະໂນມັດ', rdSpeed:'ຄວາມໄວ', rdSaved:'ບັນທຶກຕຳແໜ່ງອ່ານແລ້ວ', rdBookmark:'ບັນທຶກຕຳແໜ່ງ', rdNoCats:'ຍັງບໍ່ມີໝວດໝູ່ ກົດ “ເພີ່ມໝວດ” ເພື່ອເລີ່ມຕົ້ນ', rdCatReset:'ໃຊ້ 6 ໝວດໝູ່ເລີ່ມຕົ້ນ', rdItems:'ບົດອ່ານ', rdBodyPh:'ວາງບົດສູດ ຫຼື ບົດອ່ານທີ່ນີ້…',
-  rdSet:'ການຕັ້ງຄ່າການອ່ານ', rdReset:'ຄ່າເລີ່ມຕົ້ນ', rdResetDone:'ຄືນຄ່າເລີ່ມຕົ້ນແລ້ວ', rdLineSp:'ຊ່ອງຫວ່າງລະຫວ່າງແຖວ', rdCharSp:'ຊ່ອງຫວ່າງລະຫວ່າງຕົວອັກສອນ', rdBgCol:'ສີພື້ນຫຼັງ', rdColWhite:'ສີຂາວ', rdColCream:'ສີຄີມ', rdColBrown:'ສີນໍ້າຕານ', rdColDark:'ສີມືດ', rdAlignH:'ການຈັດວາງຂໍ້ຄວາມ', rdAlLeft:'ຊ້າຍ', rdAlCenter:'ກາງ', rdAlJust:'ຊື່'
+  rdSet:'ການຕັ້ງຄ່າການອ່ານ', rdReset:'ຄ່າເລີ່ມຕົ້ນ', rdResetDone:'ຄືນຄ່າເລີ່ມຕົ້ນແລ້ວ', rdLineSp:'ຊ່ອງຫວ່າງລະຫວ່າງແຖວ', rdCharSp:'ຊ່ອງຫວ່າງລະຫວ່າງທ່ອນ 1–2', rdBgCol:'ສີພື້ນຫຼັງ', rdColWhite:'ສີຂາວ', rdColCream:'ສີຄີມ', rdColBrown:'ສີນໍ້າຕານ', rdColDark:'ສີມືດ', rdAlignH:'ການຈັດວາງຂໍ້ຄວາມ', rdAlLeft:'ຊ້າຍ', rdAlCenter:'ກາງ', rdAlJust:'ຊື່'
 });
 Object.assign(L.th, { dnDhamma:'ธรรมะวันนี้', dnSpecial:'วันสำคัญวันนี้', dnMore:'อ่านเพิ่ม', dnEarlier:'ข่าววันก่อน',
   donPageT:'ร่วมสนับสนุน', donInfoH:'ข้อมูลการบริจาค', donDonorL:'ชื่อและนามสกุล', donDonorPh:'ใส่ชื่อผู้บริจาค (ไม่ใส่ก็ได้)', donAmtL:'จำนวนเงิน', donNotePh:'คำอุทิศบุญ / หมายเหตุ (ไม่บังคับ)', donNoteF:'หมายเหตุ / คำอุทิศบุญ',
@@ -172,7 +172,7 @@ Object.assign(L.th, { dnDhamma:'ธรรมะวันนี้', dnSpecial:'�
   rdHead:'หมวดหมู่', rdCount:'{n} รายการ', rdAddCat:'เพิ่มหมวด', rdEditCat:'แก้ไขหมวด', rdCatName:'ชื่อหมวด', rdCatSub:'คำอธิบายสั้น', rdCatIc:'ไอคอน', rdCatCol:'สี', rdDelCat:'ลบหมวดนี้', rdDelCatW:'ลบหมวดนี้และบทอ่านทั้งหมด {n} รายการไหม?',
   rdAddItem:'เพิ่มบทอ่าน', rdEditItem:'แก้ไขบทอ่าน', rdItemTitle:'หัวข้อบทอ่าน', rdItemBody:'เนื้อหา (รักษาการขึ้นบรรทัดใหม่)', rdItemMins:'เวลาอ่าน (นาที, ไม่ใส่ = คำนวณเอง)', rdItemCat:'หมวดหมู่', rdEmpty:'ยังไม่มีบทอ่านในหมวดนี้', rdNoFav:'ยังไม่มีรายการโปรดในหมวดนี้', rdMin:'นาที', rdNew:'NEW', rdSearchPh:'ค้นหาบทอ่าน…',
   rdLight:'สว่าง', rdSepia:'เหลือง', rdDark:'มืด', rdAuto:'เลื่อนอัตโนมัติ', rdSpeed:'ความเร็ว', rdSaved:'บันทึกตำแหน่งอ่านแล้ว', rdBookmark:'บันทึกตำแหน่ง', rdNoCats:'ยังไม่มีหมวดหมู่ กด “เพิ่มหมวด” เพื่อเริ่มต้น', rdCatReset:'ใช้ 6 หมวดหมู่เริ่มต้น', rdItems:'บทอ่าน', rdBodyPh:'วางบทสวดหรือบทอ่านที่นี่…',
-  rdSet:'การตั้งค่าการอ่าน', rdReset:'ค่าเริ่มต้น', rdResetDone:'คืนค่าเริ่มต้นแล้ว', rdLineSp:'ระยะห่างระหว่างบรรทัด', rdCharSp:'ระยะห่างระหว่างตัวอักษร', rdBgCol:'สีพื้นหลัง', rdColWhite:'สีขาว', rdColCream:'สีครีม', rdColBrown:'สีน้ำตาล', rdColDark:'สีมืด', rdAlignH:'การจัดวางข้อความ', rdAlLeft:'ซ้าย', rdAlCenter:'กลาง', rdAlJust:'เต็มแนว'
+  rdSet:'การตั้งค่าการอ่าน', rdReset:'ค่าเริ่มต้น', rdResetDone:'คืนค่าเริ่มต้นแล้ว', rdLineSp:'ระยะห่างระหว่างบรรทัด', rdCharSp:'ระยะห่างระหว่างท่อน 1–2', rdBgCol:'สีพื้นหลัง', rdColWhite:'สีขาว', rdColCream:'สีครีม', rdColBrown:'สีน้ำตาล', rdColDark:'สีมืด', rdAlignH:'การจัดวางข้อความ', rdAlLeft:'ซ้าย', rdAlCenter:'กลาง', rdAlJust:'เต็มแนว'
 });
 Object.assign(L.en, { dnDhamma:'Today\'s Dhamma', dnSpecial:'A special day today', dnMore:'Read more', dnEarlier:'Earlier days',
   donPageT:'Support Us', donInfoH:'Donation Details', donDonorL:'Full name', donDonorPh:'Your name (optional)', donAmtL:'Amount', donNotePh:'Dedication / note (optional)', donNoteF:'Note / dedication',
@@ -192,7 +192,7 @@ Object.assign(L.en, { dnDhamma:'Today\'s Dhamma', dnSpecial:'A special day today
   rdHead:'Categories', rdCount:'{n} items', rdAddCat:'Add category', rdEditCat:'Edit category', rdCatName:'Category name', rdCatSub:'Short subtitle', rdCatIc:'Icon', rdCatCol:'Color', rdDelCat:'Delete category', rdDelCatW:'Delete this category and all {n} reading items inside?',
   rdAddItem:'Add reading', rdEditItem:'Edit reading', rdItemTitle:'Title', rdItemBody:'Content (line breaks preserved)', rdItemMins:'Reading time (min, optional)', rdItemCat:'Category', rdEmpty:'No readings in this category yet', rdNoFav:'No favorites in this category yet', rdMin:'min', rdNew:'NEW', rdSearchPh:'Search readings…',
   rdLight:'Light', rdSepia:'Sepia', rdDark:'Dark', rdAuto:'Auto-scroll', rdSpeed:'Speed', rdSaved:'Bookmark saved', rdBookmark:'Bookmark', rdNoCats:'No categories yet. Tap Add category to start.', rdCatReset:'Use 6 starter categories', rdItems:'Readings', rdBodyPh:'Paste chanting or reading text here…',
-  rdSet:'Reading settings', rdReset:'Defaults', rdResetDone:'Reset to defaults', rdLineSp:'Line spacing', rdCharSp:'Letter spacing', rdBgCol:'Background color', rdColWhite:'White', rdColCream:'Cream', rdColBrown:'Sepia', rdColDark:'Dark', rdAlignH:'Text alignment', rdAlLeft:'Left', rdAlCenter:'Center', rdAlJust:'Justify'
+  rdSet:'Reading settings', rdReset:'Defaults', rdResetDone:'Reset to defaults', rdLineSp:'Line spacing', rdCharSp:'Gap between verse halves', rdBgCol:'Background color', rdColWhite:'White', rdColCream:'Cream', rdColBrown:'Sepia', rdColDark:'Dark', rdAlignH:'Text alignment', rdAlLeft:'Left', rdAlCenter:'Center', rdAlJust:'Justify'
 });
 const KEYSTEPS = {
  lo: ['ເປີດລິ້ງນີ້ ແລ້ວເຂົ້າລະບົບ GitHub: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ສ້າງກະແຈໃໝ່</a>',
@@ -802,14 +802,52 @@ function openRdCat(catId) {
  pg._redraw = draw;
  draw();
 }
+function formatRdBody(raw) {
+ let txt = String(raw || '');
+ if (/<\/?(?:p|div|br)\b|&nbsp;/i.test(txt)) {
+  txt = txt
+   .replace(/<\/(?:p|div)>\s*<(?:p|div)[^>]*>/gi, '\n')
+   .replace(/<br\s*\/?>/gi, '\n')
+   .replace(/<\/?(?:p|div)[^>]*>/gi, '\n')
+   .replace(/<[^>]+>/g, '')
+   .replace(/&nbsp;/gi, ' ')
+   .replace(/&amp;/gi, '&')
+   .replace(/&lt;/gi, '<')
+   .replace(/&gt;/gi, '>')
+   .replace(/&quot;/gi, '"')
+   .replace(/&#39;/gi, "'");
+ }
+ const lines = txt.replace(/\r\n?/g, '\n').split('\n');
+ while (lines.length && !lines[0].trim()) lines.shift();
+ while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+ const RE_PAIR = /^(.+?)(?:[ \u00A0]{2,}|\t+)(.+)$/;
+ const RE_WIDE = /^.+?(?:[ \u00A0]{3,}|\t+).+$/;
+ const parsed = lines.map(ln => {
+  const s = ln.trim();
+  if (!s) return { empty: true };
+  const m = RE_PAIR.exec(s);
+  if (m) return { p1: m[1].trim(), p2: m[2].trim(), wide: RE_WIDE.test(s) };
+  return { text: s };
+ });
+ const pairCount = parsed.filter(x => x.p1 != null).length;
+ if (pairCount >= 2 || parsed.some(x => x.wide)) {
+  const rows = parsed.map(x => {
+   if (x.empty) return '<div class="rr-sp"></div>';
+   if (x.p1 != null) return `<div class="rr-c1">${esc(x.p1)}</div><div class="rr-c2">${esc(x.p2)}</div>`;
+   return `<div class="rr-ln">${esc(x.text)}</div>`;
+  }).join('');
+  return `<div class="rr-poem">${rows}</div>`;
+ }
+ return esc(lines.join('\n'));
+}
 function openRdReader(itemId, onChange) {
- const RD_DEF = { fs: 20, lh: 2.0, ls: 0, thm: 'dark', align: 'left', spd: 1.0 };
+ const RD_DEF = { fs: 20, lh: 2.0, cg: 1.5, thm: 'dark', align: 'left', spd: 1.0 };
  const THMS = ['light', 'cream', 'sepia', 'dark'];
  const ALIGNS = ['left', 'center', 'justify'];
  let curId = itemId;
  let fs = Math.min(34, Math.max(14, Math.round(+LS.get('rdFs', RD_DEF.fs) || RD_DEF.fs)));
  let lh = Math.min(3.0, Math.max(1.4, +(+LS.get('rdLh', RD_DEF.lh) || RD_DEF.lh).toFixed(1)));
- let ls = Math.min(4.0, Math.max(0, +(+LS.get('rdLs', RD_DEF.ls) || 0).toFixed(1)));
+ let cg = Math.min(5.0, Math.max(0.2, +(+LS.get('rdCg', RD_DEF.cg) || RD_DEF.cg).toFixed(1)));
  let thm = LS.get('rdThm', RD_DEF.thm);
  if (!THMS.includes(thm)) thm = RD_DEF.thm;
  let align = LS.get('rdAlign', RD_DEF.align);
@@ -831,11 +869,11 @@ function openRdReader(itemId, onChange) {
  const stopAuto = () => { autoOn = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } syncAutoBtns(); };
  const it = { close: () => { stopAuto(); pg.remove(); onChange && onChange(); } };
  stack.push(it);
- const bodyStyle = () => `font-size:${fs}px;line-height:${lh};letter-spacing:${ls}px;text-align:${align}`;
+ const bodyStyle = () => `font-size:${fs}px;line-height:${lh};text-align:${align};--rr-col:${cg}em`;
  const applyRdStyle = () => {
   pg.className = 'page rdread th-' + thm;
   const bd = pg.querySelector('#rrBody');
-  if (bd) bd.style.cssText = bodyStyle();
+  if (bd) { bd.style.cssText = bodyStyle(); bd.dataset.al = align; }
   pg.querySelectorAll('[data-th]').forEach(x => x.classList.toggle('on', x.dataset.th === thm));
   if (rsSheet) rsSheet.classList.toggle('th-dark', thm === 'dark');
  };
@@ -871,7 +909,7 @@ function openRdReader(itemId, onChange) {
     </div>
    </div>
    <div class="rr-scroll" id="rrScroll">
-    <div class="rr-body" id="rrBody" style="${bodyStyle()}">${esc(item.body || '')}</div>
+    <div class="rr-body" id="rrBody" data-al="${align}" style="${bodyStyle()}">${formatRdBody(item.body)}</div>
    </div>
    <div class="rr-bar">
     <div class="rr-auto">
@@ -976,9 +1014,9 @@ function openRdReader(itemId, onChange) {
      <div class="rs-row has-sl">
       <div class="rs-ic">${IC.charSp}</div>
       <div class="rs-lbl">${esc(t('rdCharSp'))}</div>
-      <div class="rs-val" id="rsLsV">${ls.toFixed(1)}</div>
+      <div class="rs-val" id="rsCgV">${cg.toFixed(1)}</div>
      </div>
-     <div class="rs-sl-wrap"><input type="range" class="rr-rng" id="rsLs" min="0" max="4" step="0.1" value="${ls}"></div>
+     <div class="rs-sl-wrap"><input type="range" class="rr-rng" id="rsCg" min="0.2" max="5" step="0.1" value="${cg}"></div>
     </div>
     <div class="rs-card">
      <div class="rs-row">
@@ -997,13 +1035,13 @@ function openRdReader(itemId, onChange) {
    rsSheet = s;
    s.classList.add('rr-scrim');
    if (thm === 'dark') s.classList.add('th-dark');
-   const rSpd = s.q('#rsSpd'), rFs = s.q('#rsFs'), rLh = s.q('#rsLh'), rLs = s.q('#rsLs');
-   const vSpd = s.q('#rsSpdV'), vFs = s.q('#rsFsV'), vLh = s.q('#rsLhV'), vLs = s.q('#rsLsV');
+   const rSpd = s.q('#rsSpd'), rFs = s.q('#rsFs'), rLh = s.q('#rsLh'), rCg = s.q('#rsCg');
+   const vSpd = s.q('#rsSpdV'), vFs = s.q('#rsFsV'), vLh = s.q('#rsLhV'), vCg = s.q('#rsCgV');
    const syncUI = () => {
     rSpd.value = speed; vSpd.textContent = speed.toFixed(1); setRngPct(rSpd);
     rFs.value = fs; vFs.textContent = fs; setRngPct(rFs);
     rLh.value = lh; vLh.textContent = lh.toFixed(1); setRngPct(rLh);
-    rLs.value = ls; vLs.textContent = ls.toFixed(1); setRngPct(rLs);
+    rCg.value = cg; vCg.textContent = cg.toFixed(1); setRngPct(rCg);
     s.querySelectorAll('[data-rth]').forEach(x => x.classList.toggle('on', x.dataset.rth === thm));
     s.querySelectorAll('[data-ral]').forEach(x => x.classList.toggle('on', x.dataset.ral === align));
     syncAutoBtns();
@@ -1014,7 +1052,7 @@ function openRdReader(itemId, onChange) {
    rSpd.oninput = () => { speed = +(+rSpd.value).toFixed(1); LS.set('rdSpd', speed); vSpd.textContent = speed.toFixed(1); setRngPct(rSpd); };
    rFs.oninput = () => { fs = Math.round(+rFs.value); LS.set('rdFs', fs); vFs.textContent = fs; setRngPct(rFs); applyRdStyle(); updProg(); };
    rLh.oninput = () => { lh = +(+rLh.value).toFixed(1); LS.set('rdLh', lh); vLh.textContent = lh.toFixed(1); setRngPct(rLh); applyRdStyle(); updProg(); };
-   rLs.oninput = () => { ls = +(+rLs.value).toFixed(1); LS.set('rdLs', ls); vLs.textContent = ls.toFixed(1); setRngPct(rLs); applyRdStyle(); updProg(); };
+   rCg.oninput = () => { cg = +(+rCg.value).toFixed(1); LS.set('rdCg', cg); vCg.textContent = cg.toFixed(1); setRngPct(rCg); applyRdStyle(); updProg(); };
    s.querySelectorAll('[data-rth]').forEach(b => b.onclick = () => {
     thm = b.dataset.rth; LS.set('rdThm', thm);
     applyRdStyle();
@@ -1027,8 +1065,8 @@ function openRdReader(itemId, onChange) {
     updProg();
    });
    s.q('#rsRst').onclick = () => {
-    fs = RD_DEF.fs; lh = RD_DEF.lh; ls = RD_DEF.ls; thm = RD_DEF.thm; align = RD_DEF.align; speed = RD_DEF.spd;
-    LS.set('rdFs', fs); LS.set('rdLh', lh); LS.set('rdLs', ls); LS.set('rdThm', thm); LS.set('rdAlign', align); LS.set('rdSpd', speed);
+    fs = RD_DEF.fs; lh = RD_DEF.lh; cg = RD_DEF.cg; thm = RD_DEF.thm; align = RD_DEF.align; speed = RD_DEF.spd;
+    LS.set('rdFs', fs); LS.set('rdLh', lh); LS.set('rdCg', cg); LS.set('rdThm', thm); LS.set('rdAlign', align); LS.set('rdSpd', speed);
     applyRdStyle(); syncUI(); updProg(); toast(t('rdResetDone'));
    };
   };

@@ -774,6 +774,14 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 .rr-th button.on{background:var(--rr-card);color:var(--rr-acc);box-shadow:0 1px 4px rgba(0,0,0,.14)}
 .rr-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 20px 36px}
 .rr-body{white-space:pre-wrap;word-break:break-word;line-height:2;color:var(--rr-tx);font-family:"Noto Sans Lao","Noto Sans Thai","Phetsarath OT","Saysettha OT",system-ui,sans-serif;max-width:720px;margin:0 auto}
+.rr-poem{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,max-content);column-gap:var(--rr-col,1.5em);justify-content:start;align-items:baseline}
+.rr-body[data-al="center"] .rr-poem{justify-content:center}
+.rr-body[data-al="justify"] .rr-poem{grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-content:space-between}
+.rr-c1,.rr-c2{min-width:0;white-space:normal;text-align:left}
+.rr-ln{grid-column:1 / -1;white-space:normal}
+.rr-body[data-al="center"] .rr-ln{text-align:center}
+.rr-body[data-al="justify"] .rr-ln{text-align:justify}
+.rr-sp{grid-column:1 / -1;height:.8em}
 .rr-bar{flex:none;margin:0 12px calc(12px + env(safe-area-inset-bottom));padding:10px 14px 8px;border-radius:20px;background:var(--rr-card);border:1px solid var(--rr-line);box-shadow:0 8px 26px rgba(0,0,0,.18)}
 .rr-auto{display:flex;align-items:center;gap:12px}
 .rr-play{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f29530,#d46e14);color:#fff;box-shadow:0 4px 12px rgba(212,110,20,.4)}

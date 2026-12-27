@@ -835,6 +835,14 @@
    "src": "archive.org/Tri4501",
    "part": "พระอภิธรรมปิฎก",
    "sz": 1215221
+  },
+  {
+   "id": "my5wyecoc1h2",
+   "added": 1798379893032,
+   "t": "ປຶ້ມພຣະໄຕຣປິດົກລາວ",
+   "a": "",
+   "url": "https://archive.org/search?query=creator%3A%22Santamano%22",
+   "type": "link"
   }
  ],
  "albums": [
@@ -16386,7 +16394,7 @@
   ],
   "contact": "https://wa.me/+8562099716641"
  },
- "updated": "2026-12-27T13:43:55.908Z",
+ "updated": "2026-12-27T13:58:13.032Z",
  "cal": {
   "info": {},
   "dates": {},

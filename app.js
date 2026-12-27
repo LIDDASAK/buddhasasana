@@ -2,7 +2,7 @@
 /* ພຸດທະສາສນາ / พุทธสาสนา — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.21-53';
+const VER = '2026.12.27-54';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -1040,8 +1040,7 @@ function rdItemForm(catId, itemId, after) {
   const body = s.q('#riB').value.replace(/\r\n/g, '\n');
   const mins = Math.max(0, Math.round(+(s.q('#riM').value || 0)));
   if (!title) { alert(t('need') + ' ' + t('rdItemTitle')); return; }
-  done(s);
-  await save(c => {
+  const saved = await save(c => {
    const r = rdCloneCats(c);
    if (old) {
     const x = r.items.find(z => z.id === itemId);
@@ -1052,6 +1051,8 @@ function rdItemForm(catId, itemId, after) {
     r.items.push(row);
    }
   }, old ? 'edit reading item' : 'add reading item');
+  if (!saved) return;
+  done(s);
   after && after();
  };
 }

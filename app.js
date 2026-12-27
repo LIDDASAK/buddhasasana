@@ -2,7 +2,7 @@
 /* ພຸດທະສາສນາ / พุทธสาสนา — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.27-55';
+const VER = '2026.12.27-56';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -151,7 +151,8 @@ Object.assign(L.lo, { dnDhamma:'ທັມມະວັນນີ້', dnSpecial:'�
   donSlipSetH:'ການຮັບສະລິບການໂອນ', donSlipUrlL:'ລິ້ງ Web app ຮັບສະລິບ (Google Apps Script)', donSlipUrlNote:'ບໍ່ບັງຄັບ: ໃສ່ລິ້ງຈາກ tools/slip-backend.gs ເພື່ອໃຫ້ສະລິບເຂົ້າ Google Drive ແລະ Google Sheet ໂດຍກົງ', donSlipLinkL:'ລິ້ງສົ່ງສະລິບໂດຍກົງ (WhatsApp / Facebook)', donSlipLinkNote:'ຕົວຢ່າງ: https://wa.me/85620xxxxxxxx ຫຼື ລິ້ງ Messenger', donSlipBadUrl:'ລິ້ງຮັບສະລິບບໍ່ຖືກ ຕ້ອງລົງທ້າຍດ້ວຍ /exec', donSlipCopyGs:'ກ໊ອບໂຄດ slip-backend.gs', donSlipCopied:'ສຳເນົາຂໍ້ມູນການໂອນແລ້ວ',
   rdHead:'ໝວດໝູ່', rdCount:'{n} ລາຍການ', rdAddCat:'ເພີ່ມໝວດ', rdEditCat:'ແກ້ໄຂໝວດ', rdCatName:'ຊື່ໝວດ', rdCatSub:'ຄຳອະທິບາຍສັ້ນ', rdCatIc:'ໄອຄອນ', rdCatCol:'ສີ', rdDelCat:'ລົບໝວດນີ້', rdDelCatW:'ລົບໝວດນີ້ ແລະ ບົດອ່ານທັງໝົດ {n} ລາຍການບໍ?',
   rdAddItem:'ເພີ່ມບົດອ່ານ', rdEditItem:'ແກ້ໄຂບົດອ່ານ', rdItemTitle:'ຫົວຂໍ້ບົດອ່ານ', rdItemBody:'ເນື້ອໃນ (ຮັກສາການຂຶ້ນແຖວໃໝ່)', rdItemMins:'ເວລາອ່ານ (ນາທີ, ບໍ່ໃສ່ = ຄຳນວນເອງ)', rdItemCat:'ໝວດໝູ່', rdEmpty:'ຍັງບໍ່ມີບົດອ່ານໃນໝວດນີ້', rdNoFav:'ຍັງບໍ່ມີລາຍການທີ່ມັກໃນໝວດນີ້', rdMin:'ນາທີ', rdNew:'NEW', rdSearchPh:'ຄົ້ນຫາບົດອ່ານ…',
-  rdLight:'ສະຫວ່າງ', rdSepia:'ເຫຼືອງ', rdDark:'ມືດ', rdAuto:'ເລື່ອນອັດຕະໂນມັດ', rdSpeed:'ຄວາມໄວ', rdSaved:'ບັນທຶກຕຳແໜ່ງອ່ານແລ້ວ', rdBookmark:'ບັນທຶກຕຳແໜ່ງ', rdNoCats:'ຍັງບໍ່ມີໝວດໝູ່ ກົດ “ເພີ່ມໝວດ” ເພື່ອເລີ່ມຕົ້ນ', rdCatReset:'ໃຊ້ 6 ໝວດໝູ່ເລີ່ມຕົ້ນ', rdItems:'ບົດອ່ານ', rdBodyPh:'ວາງບົດສູດ ຫຼື ບົດອ່ານທີ່ນີ້…'
+  rdLight:'ສະຫວ່າງ', rdSepia:'ເຫຼືອງ', rdDark:'ມືດ', rdAuto:'ເລື່ອນອັດຕະໂນມັດ', rdSpeed:'ຄວາມໄວ', rdSaved:'ບັນທຶກຕຳແໜ່ງອ່ານແລ້ວ', rdBookmark:'ບັນທຶກຕຳແໜ່ງ', rdNoCats:'ຍັງບໍ່ມີໝວດໝູ່ ກົດ “ເພີ່ມໝວດ” ເພື່ອເລີ່ມຕົ້ນ', rdCatReset:'ໃຊ້ 6 ໝວດໝູ່ເລີ່ມຕົ້ນ', rdItems:'ບົດອ່ານ', rdBodyPh:'ວາງບົດສູດ ຫຼື ບົດອ່ານທີ່ນີ້…',
+  rdSet:'ການຕັ້ງຄ່າການອ່ານ', rdReset:'ຄ່າເລີ່ມຕົ້ນ', rdResetDone:'ຄືນຄ່າເລີ່ມຕົ້ນແລ້ວ', rdLineSp:'ຊ່ອງຫວ່າງລະຫວ່າງແຖວ', rdCharSp:'ຊ່ອງຫວ່າງລະຫວ່າງຕົວອັກສອນ', rdBgCol:'ສີພື້ນຫຼັງ', rdColWhite:'ສີຂາວ', rdColCream:'ສີຄີມ', rdColBrown:'ສີນໍ້າຕານ', rdColDark:'ສີມືດ', rdAlignH:'ການຈັດວາງຂໍ້ຄວາມ', rdAlLeft:'ຊ້າຍ', rdAlCenter:'ກາງ', rdAlJust:'ຊື່'
 });
 Object.assign(L.th, { dnDhamma:'ธรรมะวันนี้', dnSpecial:'วันสำคัญวันนี้', dnMore:'อ่านเพิ่ม', dnEarlier:'ข่าววันก่อน',
   donPageT:'ร่วมสนับสนุน', donInfoH:'ข้อมูลการบริจาค', donDonorL:'ชื่อและนามสกุล', donDonorPh:'ใส่ชื่อผู้บริจาค (ไม่ใส่ก็ได้)', donAmtL:'จำนวนเงิน', donNotePh:'คำอุทิศบุญ / หมายเหตุ (ไม่บังคับ)', donNoteF:'หมายเหตุ / คำอุทิศบุญ',
@@ -170,7 +171,8 @@ Object.assign(L.th, { dnDhamma:'ธรรมะวันนี้', dnSpecial:'�
   donSlipSetH:'การรับสลิปการโอน', donSlipUrlL:'ลิงก์ Web app รับสลิป (Google Apps Script)', donSlipUrlNote:'ไม่บังคับ: ใส่ลิงก์จาก tools/slip-backend.gs เพื่อให้สลิปเข้า Google Drive และ Sheet โดยตรง', donSlipLinkL:'ลิงก์ส่งสลิปโดยตรง (WhatsApp / Facebook)', donSlipLinkNote:'ตัวอย่าง: https://wa.me/85620xxxxxxxx หรือลิงก์ Messenger', donSlipBadUrl:'ลิงก์รับสลิปไม่ถูก ต้องลงท้ายด้วย /exec', donSlipCopyGs:'ก๊อปโค้ด slip-backend.gs', donSlipCopied:'คัดลอกข้อมูลการโอนแล้ว',
   rdHead:'หมวดหมู่', rdCount:'{n} รายการ', rdAddCat:'เพิ่มหมวด', rdEditCat:'แก้ไขหมวด', rdCatName:'ชื่อหมวด', rdCatSub:'คำอธิบายสั้น', rdCatIc:'ไอคอน', rdCatCol:'สี', rdDelCat:'ลบหมวดนี้', rdDelCatW:'ลบหมวดนี้และบทอ่านทั้งหมด {n} รายการไหม?',
   rdAddItem:'เพิ่มบทอ่าน', rdEditItem:'แก้ไขบทอ่าน', rdItemTitle:'หัวข้อบทอ่าน', rdItemBody:'เนื้อหา (รักษาการขึ้นบรรทัดใหม่)', rdItemMins:'เวลาอ่าน (นาที, ไม่ใส่ = คำนวณเอง)', rdItemCat:'หมวดหมู่', rdEmpty:'ยังไม่มีบทอ่านในหมวดนี้', rdNoFav:'ยังไม่มีรายการโปรดในหมวดนี้', rdMin:'นาที', rdNew:'NEW', rdSearchPh:'ค้นหาบทอ่าน…',
-  rdLight:'สว่าง', rdSepia:'เหลือง', rdDark:'มืด', rdAuto:'เลื่อนอัตโนมัติ', rdSpeed:'ความเร็ว', rdSaved:'บันทึกตำแหน่งอ่านแล้ว', rdBookmark:'บันทึกตำแหน่ง', rdNoCats:'ยังไม่มีหมวดหมู่ กด “เพิ่มหมวด” เพื่อเริ่มต้น', rdCatReset:'ใช้ 6 หมวดหมู่เริ่มต้น', rdItems:'บทอ่าน', rdBodyPh:'วางบทสวดหรือบทอ่านที่นี่…'
+  rdLight:'สว่าง', rdSepia:'เหลือง', rdDark:'มืด', rdAuto:'เลื่อนอัตโนมัติ', rdSpeed:'ความเร็ว', rdSaved:'บันทึกตำแหน่งอ่านแล้ว', rdBookmark:'บันทึกตำแหน่ง', rdNoCats:'ยังไม่มีหมวดหมู่ กด “เพิ่มหมวด” เพื่อเริ่มต้น', rdCatReset:'ใช้ 6 หมวดหมู่เริ่มต้น', rdItems:'บทอ่าน', rdBodyPh:'วางบทสวดหรือบทอ่านที่นี่…',
+  rdSet:'การตั้งค่าการอ่าน', rdReset:'ค่าเริ่มต้น', rdResetDone:'คืนค่าเริ่มต้นแล้ว', rdLineSp:'ระยะห่างระหว่างบรรทัด', rdCharSp:'ระยะห่างระหว่างตัวอักษร', rdBgCol:'สีพื้นหลัง', rdColWhite:'สีขาว', rdColCream:'สีครีม', rdColBrown:'สีน้ำตาล', rdColDark:'สีมืด', rdAlignH:'การจัดวางข้อความ', rdAlLeft:'ซ้าย', rdAlCenter:'กลาง', rdAlJust:'เต็มแนว'
 });
 Object.assign(L.en, { dnDhamma:'Today\'s Dhamma', dnSpecial:'A special day today', dnMore:'Read more', dnEarlier:'Earlier days',
   donPageT:'Support Us', donInfoH:'Donation Details', donDonorL:'Full name', donDonorPh:'Your name (optional)', donAmtL:'Amount', donNotePh:'Dedication / note (optional)', donNoteF:'Note / dedication',
@@ -189,7 +191,8 @@ Object.assign(L.en, { dnDhamma:'Today\'s Dhamma', dnSpecial:'A special day today
   donSlipSetH:'Transfer slip receiving', donSlipUrlL:'Slip receiver Web app URL (Google Apps Script)', donSlipUrlNote:'Optional: paste URL from tools/slip-backend.gs to receive slips in Google Drive & Sheets', donSlipLinkL:'Direct slip contact link (WhatsApp / Facebook)', donSlipLinkNote:'Example: https://wa.me/85620xxxxxxxx or Messenger link', donSlipBadUrl:'Invalid slip Web app URL (must end with /exec)', donSlipCopyGs:'Copy slip-backend.gs', donSlipCopied:'Transfer details copied',
   rdHead:'Categories', rdCount:'{n} items', rdAddCat:'Add category', rdEditCat:'Edit category', rdCatName:'Category name', rdCatSub:'Short subtitle', rdCatIc:'Icon', rdCatCol:'Color', rdDelCat:'Delete category', rdDelCatW:'Delete this category and all {n} reading items inside?',
   rdAddItem:'Add reading', rdEditItem:'Edit reading', rdItemTitle:'Title', rdItemBody:'Content (line breaks preserved)', rdItemMins:'Reading time (min, optional)', rdItemCat:'Category', rdEmpty:'No readings in this category yet', rdNoFav:'No favorites in this category yet', rdMin:'min', rdNew:'NEW', rdSearchPh:'Search readings…',
-  rdLight:'Light', rdSepia:'Sepia', rdDark:'Dark', rdAuto:'Auto-scroll', rdSpeed:'Speed', rdSaved:'Bookmark saved', rdBookmark:'Bookmark', rdNoCats:'No categories yet. Tap Add category to start.', rdCatReset:'Use 6 starter categories', rdItems:'Readings', rdBodyPh:'Paste chanting or reading text here…'
+  rdLight:'Light', rdSepia:'Sepia', rdDark:'Dark', rdAuto:'Auto-scroll', rdSpeed:'Speed', rdSaved:'Bookmark saved', rdBookmark:'Bookmark', rdNoCats:'No categories yet. Tap Add category to start.', rdCatReset:'Use 6 starter categories', rdItems:'Readings', rdBodyPh:'Paste chanting or reading text here…',
+  rdSet:'Reading settings', rdReset:'Defaults', rdResetDone:'Reset to defaults', rdLineSp:'Line spacing', rdCharSp:'Letter spacing', rdBgCol:'Background color', rdColWhite:'White', rdColCream:'Cream', rdColBrown:'Sepia', rdColDark:'Dark', rdAlignH:'Text alignment', rdAlLeft:'Left', rdAlCenter:'Center', rdAlJust:'Justify'
 });
 const KEYSTEPS = {
  lo: ['ເປີດລິ້ງນີ້ ແລ້ວເຂົ້າລະບົບ GitHub: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ສ້າງກະແຈໃໝ່</a>',
@@ -359,7 +362,17 @@ const IC = {
  medit: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.2"/><path d="M12 9c-2 0-3.4 1.2-3.9 3l-1.6 3.5c-1.5.2-2.7.9-2.7 1.9 0 1.2 3.7 2.1 8.2 2.1s8.2-.9 8.2-2.1c0-1-1.2-1.7-2.7-1.9L15.9 12c-.5-1.8-1.9-3-3.9-3z"/></svg>',
  bmk: '<svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4-7 4V3a1 1 0 0 1 1-1z"/></svg>',
  bmkO: '<svg viewBox="0 0 24 24"><path d="M17 3H7a2 2 0 0 0-2 2v17l7-4 7 4V5a2 2 0 0 0-2-2zm0 15.6-5-2.9-5 2.9V5h10v13.6z"/></svg>',
- share: '<svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2 .8l-7.1-4.1a3 3 0 0 0 0-1.4L16 7.2A3 3 0 1 0 15 5l-7 4.1a3 3 0 1 0 0 5.8l7.1 4.2A3 3 0 1 0 18 16z"/></svg>'
+ share: '<svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2 .8l-7.1-4.1a3 3 0 0 0 0-1.4L16 7.2A3 3 0 1 0 15 5l-7 4.1a3 3 0 1 0 0 5.8l7.1 4.2A3 3 0 1 0 18 16z"/></svg>',
+ tune: '<svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>',
+ close: '<svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>',
+ reset: '<svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>',
+ sparkle: '<svg viewBox="0 0 24 24"><path d="M11 2l1.8 5.2L18 9l-5.2 1.8L11 16l-1.8-5.2L4 9l5.2-1.8L11 2zm7 12l1 2.8 2.8 1-2.8 1L18 21.6l-1-2.8-2.8-1 2.8-1L18 14z"/></svg>',
+ lineSp: '<svg viewBox="0 0 24 24"><path d="M6 7h2.5L5 3.5 1.5 7H4v10H1.5L5 20.5 8.5 17H6V7zm4-2v2h12V5H10zm0 14h12v-2H10v2zm0-6h12v-2H10v2z"/></svg>',
+ charSp: '<svg viewBox="0 0 24 24"><path d="M4 9h2v5h12V9h2v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9z"/></svg>',
+ palette: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>',
+ alignL: '<svg viewBox="0 0 24 24"><path d="M3 5h18v2H3V5zm0 4h12v2H3V9zm0 4h18v2H3v-2zm0 4h12v2H3v-2z"/></svg>',
+ alignC: '<svg viewBox="0 0 24 24"><path d="M3 5h18v2H3V5zm3 4h12v2H6V9zm-3 4h18v2H3v-2zm3 4h12v2H6v-2z"/></svg>',
+ alignJ: '<svg viewBox="0 0 24 24"><path d="M3 5h18v2H3V5zm0 4h18v2H3V9zm0 4h18v2H3v-2zm0 4h18v2H3v-2z"/></svg>'
 };
 function sheet(html, opts = {}) {
  const s = document.createElement('div'); s.className = opts.drawer ? 'scrim dr' : 'scrim';
@@ -790,20 +803,47 @@ function openRdCat(catId) {
  draw();
 }
 function openRdReader(itemId, onChange) {
+ const RD_DEF = { fs: 20, lh: 2.0, ls: 0, thm: 'dark', align: 'left', spd: 1.0 };
+ const THMS = ['light', 'cream', 'sepia', 'dark'];
+ const ALIGNS = ['left', 'center', 'justify'];
  let curId = itemId;
- let fs = Math.min(34, Math.max(15, +LS.get('rdFs', 20) || 20));
- let thm = LS.get('rdThm', 'dark');
- if (!['light', 'sepia', 'dark'].includes(thm)) thm = 'dark';
- let autoOn = false, speed = +LS.get('rdSpd', 1) || 1, raf = 0, lastT = 0, carry = 0;
- const SPEEDS = [0.5, 1, 1.5, 2, 3];
+ let fs = Math.min(34, Math.max(14, Math.round(+LS.get('rdFs', RD_DEF.fs) || RD_DEF.fs)));
+ let lh = Math.min(3.0, Math.max(1.4, +(+LS.get('rdLh', RD_DEF.lh) || RD_DEF.lh).toFixed(1)));
+ let ls = Math.min(4.0, Math.max(0, +(+LS.get('rdLs', RD_DEF.ls) || 0).toFixed(1)));
+ let thm = LS.get('rdThm', RD_DEF.thm);
+ if (!THMS.includes(thm)) thm = RD_DEF.thm;
+ let align = LS.get('rdAlign', RD_DEF.align);
+ if (!ALIGNS.includes(align)) align = RD_DEF.align;
+ let autoOn = false, speed = Math.min(3.0, Math.max(0.1, +(+LS.get('rdSpd', RD_DEF.spd) || RD_DEF.spd).toFixed(1)));
+ let raf = 0, lastT = 0, carry = 0, rsSheet = null;
 
  const pg = document.createElement('div');
  pg.className = 'page rdread th-' + thm;
  document.body.appendChild(pg);
  pushH({ pg: 1 });
- const stopAuto = () => { autoOn = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } const btn = pg.querySelector('#rrPlay'); if (btn) btn.innerHTML = IC.play; };
+ const syncAutoBtns = () => {
+  const btn = pg.querySelector('#rrPlay'); if (btn) btn.innerHTML = autoOn ? IC.pause : IC.play;
+  if (rsSheet) {
+   const tb = rsSheet.q('#rsAutoTgl');
+   if (tb) { tb.innerHTML = autoOn ? IC.pause : IC.play; tb.classList.toggle('off', !autoOn); }
+  }
+ };
+ const stopAuto = () => { autoOn = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } syncAutoBtns(); };
  const it = { close: () => { stopAuto(); pg.remove(); onChange && onChange(); } };
  stack.push(it);
+ const bodyStyle = () => `font-size:${fs}px;line-height:${lh};letter-spacing:${ls}px;text-align:${align}`;
+ const applyRdStyle = () => {
+  pg.className = 'page rdread th-' + thm;
+  const bd = pg.querySelector('#rrBody');
+  if (bd) bd.style.cssText = bodyStyle();
+  pg.querySelectorAll('[data-th]').forEach(x => x.classList.toggle('on', x.dataset.th === thm));
+  if (rsSheet) rsSheet.classList.toggle('th-dark', thm === 'dark');
+ };
+ const setRngPct = el => {
+  if (!el) return;
+  const mn = +el.min, mx = +el.max, v = +el.value;
+  el.style.setProperty('--pct', ((v - mn) / (mx - mn) * 100).toFixed(1) + '%');
+ };
 
  function renderItem() {
   stopAuto();
@@ -824,13 +864,14 @@ function openRdReader(itemId, onChange) {
    <div class="rr-tools">
     <div class="rr-fs"><button type="button" id="rrDm">A−</button><button type="button" id="rrDp">A＋</button></div>
     <div class="rr-th">
-     <button type="button" data-th="light" class="${thm === 'light' ? 'on' : ''}">${esc(t('rdLight'))}</button>
-     <button type="button" data-th="sepia" class="${thm === 'sepia' ? 'on' : ''}">${esc(t('rdSepia'))}</button>
-     <button type="button" data-th="dark" class="${thm === 'dark' ? 'on' : ''}">${esc(t('rdDark'))}</button>
+     <button type="button" data-th="light" class="${thm === 'light' ? 'on' : ''}">${esc(t('rdColWhite'))}</button>
+     <button type="button" data-th="cream" class="${thm === 'cream' ? 'on' : ''}">${esc(t('rdColCream'))}</button>
+     <button type="button" data-th="sepia" class="${thm === 'sepia' ? 'on' : ''}">${esc(t('rdColBrown'))}</button>
+     <button type="button" data-th="dark" class="${thm === 'dark' ? 'on' : ''}">${esc(t('rdColDark'))}</button>
     </div>
    </div>
    <div class="rr-scroll" id="rrScroll">
-    <div class="rr-body" id="rrBody" style="font-size:${fs}px">${esc(item.body || '')}</div>
+    <div class="rr-body" id="rrBody" style="${bodyStyle()}">${esc(item.body || '')}</div>
    </div>
    <div class="rr-bar">
     <div class="rr-auto">
@@ -842,8 +883,8 @@ function openRdReader(itemId, onChange) {
     </div>
     <div class="rr-nav">
      <button type="button" class="ib" id="rrPrev" ${idx <= 0 ? 'disabled' : ''}>${IC.prev}</button>
-     <button type="button" class="rr-spd" id="rrSpd">${speed}×</button>
      <button type="button" class="ib" id="rrNext" ${idx >= siblings.length - 1 ? 'disabled' : ''}>${IC.next}</button>
+     <button type="button" class="ib" id="rrSet" aria-label="${esc(t('rdSet'))}">${IC.tune}</button>
     </div>
    </div>`;
   const sc = pg.querySelector('#rrScroll');
@@ -882,18 +923,117 @@ function openRdReader(itemId, onChange) {
    updProg();
    raf = requestAnimationFrame(stepAuto);
   };
-  pg.querySelector('#rrPlay').onclick = () => {
+  const toggleAuto = () => {
    if (autoOn) { stopAuto(); return; }
    autoOn = true; lastT = 0; carry = 0;
-   pg.querySelector('#rrPlay').innerHTML = IC.pause;
+   syncAutoBtns();
    raf = requestAnimationFrame(stepAuto);
   };
-  pg.querySelector('#rrSpd').onclick = () => {
-   const i = SPEEDS.indexOf(speed);
-   speed = SPEEDS[(i + 1) % SPEEDS.length];
-   LS.set('rdSpd', speed);
-   pg.querySelector('#rrSpd').textContent = speed + '×';
+  const openRdSettings = () => {
+   const swColors = [
+    ['light', '#ffffff', t('rdColWhite')],
+    ['cream', '#f4f7e8', t('rdColCream')],
+    ['sepia', '#f4ebd0', t('rdColBrown')],
+    ['dark', '#1c1a18', t('rdColDark')]
+   ];
+   const alBtns = [
+    ['left', IC.alignL, t('rdAlLeft')],
+    ['center', IC.alignC, t('rdAlCenter')],
+    ['justify', IC.alignJ, t('rdAlJust')]
+   ];
+   const s = sheet(`<div class="rs-hd">
+     <h2>${esc(t('rdSet'))}</h2>
+     <button type="button" class="rs-rst" id="rsRst">${IC.reset}<span>${esc(t('rdReset'))}</span></button>
+     <button type="button" class="rs-x" id="rsX" aria-label="${esc(t('close'))}">${IC.close}</button>
+    </div>
+    <div class="rs-card rs-auto">
+     <div class="rs-row has-sl">
+      <div class="rs-ic grad">${IC.sparkle}</div>
+      <div class="rs-lbl">${esc(t('rdAuto'))}</div>
+      <button type="button" class="rs-tgl ${autoOn ? '' : 'off'}" id="rsAutoTgl" aria-label="${esc(t('rdAuto'))}">${autoOn ? IC.pause : IC.play}</button>
+     </div>
+     <div class="rs-row">
+      <div class="rs-sl-wrap"><input type="range" class="rr-rng" id="rsSpd" min="0.1" max="3" step="0.1" value="${speed}"></div>
+      <div class="rs-val" id="rsSpdV">${speed.toFixed(1)}</div>
+     </div>
+    </div>
+    <div class="rs-card">
+     <div class="rs-row">
+      <div class="rs-ic">Tt</div>
+      <div class="rs-sl-wrap"><input type="range" class="rr-rng" id="rsFs" min="14" max="34" step="1" value="${fs}"></div>
+      <div class="rs-val" id="rsFsV">${fs}</div>
+     </div>
+    </div>
+    <div class="rs-card">
+     <div class="rs-row has-sl">
+      <div class="rs-ic">${IC.lineSp}</div>
+      <div class="rs-lbl">${esc(t('rdLineSp'))}</div>
+      <div class="rs-val" id="rsLhV">${lh.toFixed(1)}</div>
+     </div>
+     <div class="rs-sl-wrap"><input type="range" class="rr-rng" id="rsLh" min="1.4" max="3" step="0.1" value="${lh}"></div>
+    </div>
+    <div class="rs-card">
+     <div class="rs-row has-sl">
+      <div class="rs-ic">${IC.charSp}</div>
+      <div class="rs-lbl">${esc(t('rdCharSp'))}</div>
+      <div class="rs-val" id="rsLsV">${ls.toFixed(1)}</div>
+     </div>
+     <div class="rs-sl-wrap"><input type="range" class="rr-rng" id="rsLs" min="0" max="4" step="0.1" value="${ls}"></div>
+    </div>
+    <div class="rs-card">
+     <div class="rs-row">
+      <div class="rs-ic">${IC.palette}</div>
+      <div class="rs-lbl">${esc(t('rdBgCol'))}</div>
+     </div>
+     <div class="rs-swatches">${swColors.map(([k, bg, lb]) => `<button type="button" class="rs-sw ${thm === k ? 'on' : ''}" data-rth="${k}"><i style="background:${bg}"></i><span>${esc(lb)}</span></button>`).join('')}</div>
+    </div>
+    <div class="rs-card" style="margin-bottom:4px">
+     <div class="rs-row">
+      <div class="rs-ic">${IC.alignL}</div>
+      <div class="rs-lbl">${esc(t('rdAlignH'))}</div>
+     </div>
+     <div class="rs-align">${alBtns.map(([k, ic, lb]) => `<button type="button" class="rs-al ${align === k ? 'on' : ''}" data-ral="${k}">${ic}<span>${esc(lb)}</span></button>`).join('')}</div>
+    </div>`, { onClose: () => { rsSheet = null; } });
+   rsSheet = s;
+   s.classList.add('rr-scrim');
+   if (thm === 'dark') s.classList.add('th-dark');
+   const rSpd = s.q('#rsSpd'), rFs = s.q('#rsFs'), rLh = s.q('#rsLh'), rLs = s.q('#rsLs');
+   const vSpd = s.q('#rsSpdV'), vFs = s.q('#rsFsV'), vLh = s.q('#rsLhV'), vLs = s.q('#rsLsV');
+   const syncUI = () => {
+    rSpd.value = speed; vSpd.textContent = speed.toFixed(1); setRngPct(rSpd);
+    rFs.value = fs; vFs.textContent = fs; setRngPct(rFs);
+    rLh.value = lh; vLh.textContent = lh.toFixed(1); setRngPct(rLh);
+    rLs.value = ls; vLs.textContent = ls.toFixed(1); setRngPct(rLs);
+    s.querySelectorAll('[data-rth]').forEach(x => x.classList.toggle('on', x.dataset.rth === thm));
+    s.querySelectorAll('[data-ral]').forEach(x => x.classList.toggle('on', x.dataset.ral === align));
+    syncAutoBtns();
+   };
+   syncUI();
+   s.q('#rsX').onclick = () => done(s);
+   s.q('#rsAutoTgl').onclick = toggleAuto;
+   rSpd.oninput = () => { speed = +(+rSpd.value).toFixed(1); LS.set('rdSpd', speed); vSpd.textContent = speed.toFixed(1); setRngPct(rSpd); };
+   rFs.oninput = () => { fs = Math.round(+rFs.value); LS.set('rdFs', fs); vFs.textContent = fs; setRngPct(rFs); applyRdStyle(); updProg(); };
+   rLh.oninput = () => { lh = +(+rLh.value).toFixed(1); LS.set('rdLh', lh); vLh.textContent = lh.toFixed(1); setRngPct(rLh); applyRdStyle(); updProg(); };
+   rLs.oninput = () => { ls = +(+rLs.value).toFixed(1); LS.set('rdLs', ls); vLs.textContent = ls.toFixed(1); setRngPct(rLs); applyRdStyle(); updProg(); };
+   s.querySelectorAll('[data-rth]').forEach(b => b.onclick = () => {
+    thm = b.dataset.rth; LS.set('rdThm', thm);
+    applyRdStyle();
+    s.querySelectorAll('[data-rth]').forEach(x => x.classList.toggle('on', x === b));
+   });
+   s.querySelectorAll('[data-ral]').forEach(b => b.onclick = () => {
+    align = b.dataset.ral; LS.set('rdAlign', align);
+    applyRdStyle();
+    s.querySelectorAll('[data-ral]').forEach(x => x.classList.toggle('on', x === b));
+    updProg();
+   });
+   s.q('#rsRst').onclick = () => {
+    fs = RD_DEF.fs; lh = RD_DEF.lh; ls = RD_DEF.ls; thm = RD_DEF.thm; align = RD_DEF.align; speed = RD_DEF.spd;
+    LS.set('rdFs', fs); LS.set('rdLh', lh); LS.set('rdLs', ls); LS.set('rdThm', thm); LS.set('rdAlign', align); LS.set('rdSpd', speed);
+    applyRdStyle(); syncUI(); updProg(); toast(t('rdResetDone'));
+   };
   };
+  pg.querySelector('#rrPlay').onclick = toggleAuto;
+  pg.querySelector('#rrSet').onclick = openRdSettings;
   pg.querySelector('#rrBk').onclick = () => history.back();
   pg.querySelector('#rrFav').onclick = () => {
    const k = 'r:' + item.id;
@@ -919,12 +1059,11 @@ function openRdReader(itemId, onChange) {
   };
   const ed = pg.querySelector('#rrEdit');
   if (ed) ed.onclick = () => rdItemForm(item.cat, item.id, () => { if (document.body.contains(pg)) renderItem(); });
-  pg.querySelector('#rrDm').onclick = () => { fs = Math.max(15, fs - 2); LS.set('rdFs', fs); pg.querySelector('#rrBody').style.fontSize = fs + 'px'; updProg(); };
-  pg.querySelector('#rrDp').onclick = () => { fs = Math.min(34, fs + 2); LS.set('rdFs', fs); pg.querySelector('#rrBody').style.fontSize = fs + 'px'; updProg(); };
+  pg.querySelector('#rrDm').onclick = () => { fs = Math.max(14, fs - 2); LS.set('rdFs', fs); applyRdStyle(); updProg(); };
+  pg.querySelector('#rrDp').onclick = () => { fs = Math.min(34, fs + 2); LS.set('rdFs', fs); applyRdStyle(); updProg(); };
   pg.querySelectorAll('[data-th]').forEach(b => b.onclick = () => {
    thm = b.dataset.th; LS.set('rdThm', thm);
-   pg.className = 'page rdread th-' + thm;
-   pg.querySelectorAll('[data-th]').forEach(x => x.classList.toggle('on', x === b));
+   applyRdStyle();
   });
   pg.querySelector('#rrPrev').onclick = () => { if (idx > 0) { curId = siblings[idx - 1].id; renderItem(); } };
   pg.querySelector('#rrNext').onclick = () => { if (idx < siblings.length - 1) { curId = siblings[idx + 1].id; renderItem(); } };

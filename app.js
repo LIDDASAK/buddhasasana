@@ -2,7 +2,7 @@
 /* ພຸດທະສາສນາ / พุทธสาสนา — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.27-57';
+const VER = '2026.12.28-58';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -134,7 +134,7 @@ const L = {
   cal:"Calendar", calTitle:"Buddhist calendar", calOf:"Calendar", otherMonths:"Other months", vMonth:"Month", vYear:"Year", be:"BE", today:"Today", tomorrow:"Tomorrow", yesterday:"Yesterday", inDays:"In {n} days", daysAgo:"{n} days ago", sutta:"Sutta", source:"Source", readSutta:"Read the sutta", suttaSoon:"The translation of this sutta is being checked and will be added soon", suttaOwner:"Paste the sutta from a trusted Lao Tipitaka with ⋮ › Edit", importantDays:"Important days", inMonth:"Holy days this month", noEvent:"Not an Uposatha or important day", addCal:"Add to phone calendar", gcalNote:"Opens Google Calendar. Tap Save; you can set reminders there.", icsBtn:"Download calendar file (.ics)", icsNote:"Open the file and tap Add. Your phone reminds you at 6 pm the evening before and 6 am that day, even when the app is closed.", icsDone:"Downloaded. Open the file to add it to your calendar", icsYear:"Add {y} important days to phone", icsYearPhra:"Add all {y} important and Uposatha days", fromCal:"From the calendar", openCal:"Open calendar", addDay:"Add important day", editDay:"Edit important day", date:"Date", meaning:"Meaning and history", timeL:"Time", suttaName:"Sutta name", suttaRef:"Tipitaka reference", suttaText:"Sutta translation (paste from the Tipitaka)", allYears:"Name, meaning and sutta apply every year. The date is for this year only.", allPhra:"Applies to every Uposatha day.", hiddenDay:"hidden", restore:"tap to show again", calRange:"The calendar covers 2025–2031", calSrc:"Uposatha and important days follow the Lao lunar calendar and were checked against official Lao dates.", dateOutYear:"The date must be in", phraShort:"Uposatha"
  }
 };
-Object.assign(L.lo, { dnDhamma:'ທັມມະວັນນີ້', dnSpecial:'ວັນສຳຄັນມື້ນີ້', dnMore:'ອ່ານເພີ່ມ', dnEarlier:'ຂ່າວວັນກ່ອນ',
+Object.assign(L.lo, { meditation:'ສະມາທິ', dnDhamma:'ທັມມະວັນນີ້', dnSpecial:'ວັນສຳຄັນມື້ນີ້', dnMore:'ອ່ານເພີ່ມ', dnEarlier:'ຂ່າວວັນກ່ອນ',
   donPageT:'ຮ່ວມສະໜັບສະໜູນ', donInfoH:'ຂໍ້ມູນການບໍລິຈາກ', donDonorL:'ຊື່ ແລະ ນາມສະກຸນ', donDonorPh:'ໃສ່ຊື່ຜູ້ຈາຄະ (ບໍ່ໃສ່ກໍໄດ້)', donAmtL:'ຈຳນວນເງິນ', donNotePh:'ຄຳອຸທິດບຸນ / ໝາຍເຫດ (ບໍ່ບັງຄັບ)', donNoteF:'ໝາຍເຫດ / ຄຳອຸທິດບຸນ',
   donKip:'ກີບ', donCustom:'ສະແກນເພື່ອກຳນົດຈຳນວນເງິນເອງ', donCustomShort:'ກຳນົດຈຳນວນເງິນເອງ', donCustomAmtPh:'ໃສ່ຈຳນວນເງິນທີ່ໂອນ (ກີບ)',
   donBack:'ກັບຄືນ', donGenQr:'ກົດສ້າງຄິວອາ', donChgAmt:'ປ່ຽນຈຳນວນ', donGoSlip:'ໂອນແລ້ວ · ສົ່ງສະລິບ', donSendSlip:'ສົ່ງສະລິບການໂອນ',
@@ -154,7 +154,7 @@ Object.assign(L.lo, { dnDhamma:'ທັມມະວັນນີ້', dnSpecial:'�
   rdLight:'ສະຫວ່າງ', rdSepia:'ເຫຼືອງ', rdDark:'ມືດ', rdAuto:'ເລື່ອນອັດຕະໂນມັດ', rdSpeed:'ຄວາມໄວ', rdSaved:'ບັນທຶກຕຳແໜ່ງອ່ານແລ້ວ', rdBookmark:'ບັນທຶກຕຳແໜ່ງ', rdNoCats:'ຍັງບໍ່ມີໝວດໝູ່ ກົດ “ເພີ່ມໝວດ” ເພື່ອເລີ່ມຕົ້ນ', rdCatReset:'ໃຊ້ 6 ໝວດໝູ່ເລີ່ມຕົ້ນ', rdItems:'ບົດອ່ານ', rdBodyPh:'ວາງບົດສູດ ຫຼື ບົດອ່ານທີ່ນີ້…',
   rdSet:'ການຕັ້ງຄ່າການອ່ານ', rdReset:'ຄ່າເລີ່ມຕົ້ນ', rdResetDone:'ຄືນຄ່າເລີ່ມຕົ້ນແລ້ວ', rdLineSp:'ຊ່ອງຫວ່າງລະຫວ່າງແຖວ', rdCharSp:'ຊ່ອງຫວ່າງລະຫວ່າງທ່ອນ 1–2', rdBgCol:'ສີພື້ນຫຼັງ', rdColWhite:'ສີຂາວ', rdColCream:'ສີຄີມ', rdColBrown:'ສີນໍ້າຕານ', rdColDark:'ສີມືດ', rdAlignH:'ການຈັດວາງຂໍ້ຄວາມ', rdAlLeft:'ຊ້າຍ', rdAlCenter:'ກາງ', rdAlJust:'ຊື່'
 });
-Object.assign(L.th, { dnDhamma:'ธรรมะวันนี้', dnSpecial:'วันสำคัญวันนี้', dnMore:'อ่านเพิ่ม', dnEarlier:'ข่าววันก่อน',
+Object.assign(L.th, { meditation:'สมาธิ', dnDhamma:'ธรรมะวันนี้', dnSpecial:'วันสำคัญวันนี้', dnMore:'อ่านเพิ่ม', dnEarlier:'ข่าววันก่อน',
   donPageT:'ร่วมสนับสนุน', donInfoH:'ข้อมูลการบริจาค', donDonorL:'ชื่อและนามสกุล', donDonorPh:'ใส่ชื่อผู้บริจาค (ไม่ใส่ก็ได้)', donAmtL:'จำนวนเงิน', donNotePh:'คำอุทิศบุญ / หมายเหตุ (ไม่บังคับ)', donNoteF:'หมายเหตุ / คำอุทิศบุญ',
   donKip:'กีบ', donCustom:'สแกนเพื่อกำหนดจำนวนเงินเอง', donCustomShort:'กำหนดจำนวนเงินเอง', donCustomAmtPh:'ใส่จำนวนเงินที่โอน (กีบ)',
   donBack:'กลับคืน', donGenQr:'กดสร้างคิวอาร์', donChgAmt:'เปลี่ยนจำนวน', donGoSlip:'โอนแล้ว · ส่งสลิป', donSendSlip:'ส่งสลิปการโอน',
@@ -174,7 +174,7 @@ Object.assign(L.th, { dnDhamma:'ธรรมะวันนี้', dnSpecial:'�
   rdLight:'สว่าง', rdSepia:'เหลือง', rdDark:'มืด', rdAuto:'เลื่อนอัตโนมัติ', rdSpeed:'ความเร็ว', rdSaved:'บันทึกตำแหน่งอ่านแล้ว', rdBookmark:'บันทึกตำแหน่ง', rdNoCats:'ยังไม่มีหมวดหมู่ กด “เพิ่มหมวด” เพื่อเริ่มต้น', rdCatReset:'ใช้ 6 หมวดหมู่เริ่มต้น', rdItems:'บทอ่าน', rdBodyPh:'วางบทสวดหรือบทอ่านที่นี่…',
   rdSet:'การตั้งค่าการอ่าน', rdReset:'ค่าเริ่มต้น', rdResetDone:'คืนค่าเริ่มต้นแล้ว', rdLineSp:'ระยะห่างระหว่างบรรทัด', rdCharSp:'ระยะห่างระหว่างท่อน 1–2', rdBgCol:'สีพื้นหลัง', rdColWhite:'สีขาว', rdColCream:'สีครีม', rdColBrown:'สีน้ำตาล', rdColDark:'สีมืด', rdAlignH:'การจัดวางข้อความ', rdAlLeft:'ซ้าย', rdAlCenter:'กลาง', rdAlJust:'เต็มแนว'
 });
-Object.assign(L.en, { dnDhamma:'Today\'s Dhamma', dnSpecial:'A special day today', dnMore:'Read more', dnEarlier:'Earlier days',
+Object.assign(L.en, { meditation:'Meditation', dnDhamma:'Today\'s Dhamma', dnSpecial:'A special day today', dnMore:'Read more', dnEarlier:'Earlier days',
   donPageT:'Support Us', donInfoH:'Donation Details', donDonorL:'Full name', donDonorPh:'Your name (optional)', donAmtL:'Amount', donNotePh:'Dedication / note (optional)', donNoteF:'Note / dedication',
   donKip:'LAK', donCustom:'Scan to enter your own amount', donCustomShort:'Custom amount', donCustomAmtPh:'Amount transferred (LAK)',
   donBack:'Back', donGenQr:'Generate QR Code', donChgAmt:'Change amount', donGoSlip:'Transferred · Send slip', donSendSlip:'Send Transfer Slip',

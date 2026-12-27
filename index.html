@@ -116,9 +116,9 @@ main{padding:10px 16px 24px}
 .yt .tt small{color:var(--tx3)}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(180deg,rgba(30,24,18,.97),rgba(18,14,11,.99));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;box-shadow:0 -8px 24px rgba(0,0,0,.45)}
 nav:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(231,194,74,.5),transparent)}
-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9d917f;font-size:14px}
-nav button i{width:62px;height:32px;border-radius:16px;display:grid;place-items:center}
-nav button svg{width:24px;height:24px;fill:currentColor}
+nav button,nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9d917f;font-size:clamp(10px,3.2vw,14px);text-decoration:none}
+nav button i,nav a i{width:min(62px,100%);height:32px;border-radius:16px;display:grid;place-items:center}
+nav button svg,nav a svg{width:24px;height:24px;fill:currentColor}
 nav button.on{color:var(--gold2);font-weight:600}
 nav button.on i{background:linear-gradient(180deg,rgba(231,194,74,.24),rgba(231,194,74,.10));box-shadow:inset 0 0 0 1px rgba(231,194,74,.45),0 0 14px rgba(231,194,74,.18);color:var(--gold2)}
 #mini{position:fixed;left:8px;right:8px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 6px);z-index:29;background:var(--s2);border-radius:14px;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;box-shadow:0 6px 20px #0008}
@@ -892,6 +892,7 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
   <button data-tab="audio"><i><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></i><span data-t="audio"></span></button>
   <button data-tab="books"><i><svg viewBox="0 0 24 24"><path d="M21 5c-1.1-.4-2.3-.5-3.5-.5-1.9 0-4 .4-5.5 1.5-1.4-1.1-3.6-1.5-5.5-1.5S2.5 4.9 1 6v14.6c0 .3.3.5.5.5h.3c1.4-.7 3.3-1.1 4.7-1.1 1.9 0 4.1.4 5.5 1.5 1.4-.9 3.8-1.5 5.5-1.5 1.6 0 3.3.3 4.7 1.1h.3c.3 0 .5-.3.5-.5V6c-.6-.4-1.2-.7-2-1zm0 13.5c-1.1-.3-2.3-.5-3.5-.5-1.7 0-4.1.6-5.5 1.5V8c1.4-.9 3.8-1.5 5.5-1.5 1.2 0 2.4.1 3.5.5z"/></svg></i><span data-t="books"></span></button>
   <button data-tab="yt"><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 14.5v-9l6 4.5z"/></svg></i><span data-t="yt"></span></button>
+  <a href="https://kansongkan7777-wq.github.io/dhammawong/samadhi.html" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2"/><path d="M10 9h4l1.5 5.5 3.5 2a2 2 0 0 1-1 3.5H6a2 2 0 0 1-1-3.5l3.5-2z"/></svg></i><span data-t="meditation">ສະມາທິ</span></a>
 </nav>
 <div id="toast" class="hide"></div>
 <div id="busy" class="hide"><div><i></i><span id="busyT"></span></div></div>

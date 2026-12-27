@@ -3,7 +3,7 @@
 ແອັບທັມມະ ປຶ້ມ ສຽງ ແລະ YouTube ໃຊ້ໄດ້ທັງອອນລາຍ ແລະ ອອບລາຍ.
 แอปธรรมะ หนังสือ เสียง และ YouTube ใช้ได้ทั้งออนไลน์และออฟไลน์
 
-- เปิดแอป: https://liddasak.github.io/dhammawong/
+- เปิดแอป: https://liddasak.github.io/buddhasasana/
 - เนื้อหาทั้งหมดอยู่ใน `catalog.json` และโฟลเดอร์ `files/`
 - เจ้าของแก้ไขผ่านแอปเอง (⚙ → ใส่กุญแจเจ้าของ) ไม่ต้องแก้ไฟล์ตรงนี้
 - ตัวอ่าน PDF: pdf.js (Apache-2.0) ใน `vendor/`

@@ -224,7 +224,7 @@ const fget = k => idb('readonly', s => s.get(k)), fput = (k, v) => idb('readwrit
 function repoInfo() {
  const h = location.hostname, p = location.pathname.split('/').filter(Boolean);
  if (h.endsWith('.github.io')) return { o: h.split('.')[0], r: (p[0] && !/\.html?$/.test(p[0])) ? p[0] : h };
- return LS.get('repo', { o: 'kansongkan7777-wq', r: 'dhammawong' });
+ return LS.get('repo', { o: 'LIDDASAK', r: 'buddhasasana' });
 }
 const R = repoInfo();
 const API = 'https://api.github.com/repos/' + R.o + '/' + R.r;

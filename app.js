@@ -2,7 +2,7 @@
 /* ພຸດທະສາສນາ / พุทธสาสนา — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.31-60';
+const VER = '2026.12.31-61';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -152,7 +152,13 @@ Object.assign(L.lo, { meditation:'ສະມາທິ', dnDhamma:'ທັມມະ
   rdHead:'ໝວດໝູ່', rdCount:'{n} ລາຍການ', rdAddCat:'ເພີ່ມໝວດ', rdEditCat:'ແກ້ໄຂໝວດ', rdCatName:'ຊື່ໝວດ', rdCatSub:'ຄຳອະທິບາຍສັ້ນ', rdCatIc:'ໄອຄອນ', rdCatCol:'ສີ', rdDelCat:'ລົບໝວດນີ້', rdDelCatW:'ລົບໝວດນີ້ ແລະ ບົດອ່ານທັງໝົດ {n} ລາຍການບໍ?',
   rdAddItem:'ເພີ່ມບົດອ່ານ', rdEditItem:'ແກ້ໄຂບົດອ່ານ', rdItemTitle:'ຫົວຂໍ້ບົດອ່ານ', rdItemBody:'ເນື້ອໃນ (ຮັກສາການຂຶ້ນແຖວໃໝ່)', rdItemMins:'ເວລາອ່ານ (ນາທີ, ບໍ່ໃສ່ = ຄຳນວນເອງ)', rdItemCat:'ໝວດໝູ່', rdEmpty:'ຍັງບໍ່ມີບົດອ່ານໃນໝວດນີ້', rdNoFav:'ຍັງບໍ່ມີລາຍການທີ່ມັກໃນໝວດນີ້', rdMin:'ນາທີ', rdNew:'NEW', rdSearchPh:'ຄົ້ນຫາບົດອ່ານ…',
   rdLight:'ສະຫວ່າງ', rdSepia:'ເຫຼືອງ', rdDark:'ມືດ', rdAuto:'ເລື່ອນອັດຕະໂນມັດ', rdSpeed:'ຄວາມໄວ', rdSaved:'ບັນທຶກຕຳແໜ່ງອ່ານແລ້ວ', rdBookmark:'ບັນທຶກຕຳແໜ່ງ', rdNoCats:'ຍັງບໍ່ມີໝວດໝູ່ ກົດ “ເພີ່ມໝວດ” ເພື່ອເລີ່ມຕົ້ນ', rdCatReset:'ໃຊ້ 6 ໝວດໝູ່ເລີ່ມຕົ້ນ', rdItems:'ບົດອ່ານ', rdBodyPh:'ວາງບົດສູດ ຫຼື ບົດອ່ານທີ່ນີ້…',
-  rdSet:'ການຕັ້ງຄ່າການອ່ານ', rdReset:'ຄ່າເລີ່ມຕົ້ນ', rdResetDone:'ຄືນຄ່າເລີ່ມຕົ້ນແລ້ວ', rdLineSp:'ຊ່ອງຫວ່າງລະຫວ່າງແຖວ', rdCharSp:'ຊ່ອງຫວ່າງລະຫວ່າງທ່ອນ 1–2', rdBgCol:'ສີພື້ນຫຼັງ', rdColWhite:'ສີຂາວ', rdColCream:'ສີຄີມ', rdColBrown:'ສີນໍ້າຕານ', rdColDark:'ສີມືດ', rdAlignH:'ການຈັດວາງຂໍ້ຄວາມ', rdAlLeft:'ຊ້າຍ', rdAlCenter:'ກາງ', rdAlJust:'ຊື່'
+  rdSet:'ການຕັ້ງຄ່າການອ່ານ', rdReset:'ຄ່າເລີ່ມຕົ້ນ', rdResetDone:'ຄືນຄ່າເລີ່ມຕົ້ນແລ້ວ', rdLineSp:'ຊ່ອງຫວ່າງລະຫວ່າງແຖວ', rdCharSp:'ຊ່ອງຫວ່າງລະຫວ່າງທ່ອນ 1–2', rdBgCol:'ສີພື້ນຫຼັງ', rdColWhite:'ສີຂາວ', rdColCream:'ສີຄີມ', rdColBrown:'ສີນໍ້າຕານ', rdColDark:'ສີມືດ', rdAlignH:'ການຈັດວາງຂໍ້ຄວາມ', rdAlLeft:'ຊ້າຍ', rdAlCenter:'ກາງ', rdAlJust:'ຊື່',
+  darkMode:'ໂໝດມືດ', darkOn:'ເປີດໃຊ້ງານຢູ່', darkOff:'ປິດໃຊ້ງານຢູ່',
+  mDonors:'ລາຍຊື່ຜູ້ບໍລິຈາກ', donorsT:'ສະໜັບສະໜູນ', donTotal:'ຍອດບໍລິຈາກທັງໝົດ', donTop:'ຜູ້ບໍລິຈາກສູງສຸດ', donEmpty:'ຍັງບໍ່ມີລາຍຊື່ຜູ້ບໍລິຈາກ', donFirst:'ຮ່ວມບໍລິຈາກເປັນຄົນທຳອິດ', donAddD:'ເພີ່ມຜູ້ບໍລິຈາກ', donEditD:'ແກ້ໄຂຂໍ້ມູນຜູ້ບໍລິຈາກ', donAnon:'ບໍ່ລະບຸຊື່', donMyRank:'My Rank', donGoBtn:'ບໍລິຈາກ', donCnt:'{n} ລາຍການ', donDateL:'ວັນທີ / ເວລາ',
+  mWidget:'ວິດເຈດ ປະຕິທິນ', mWidgetS:'ຕັ້ງຄ່າ & ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ', widTitle:'ຕັ້ງຄ່າ & ເພີ່ມ ປະຕິທິນ ໃສ່ໜ້າຈໍ', widMid:'ກາງ (4x2)', widLg:'ໃຫຍ່ (4x4)', widSm:'ນ້ອຍ (2x2)', widPin:'ເພີ່ມ ວິດເຈດ ໃສ່ໜ້າຈໍຫຼັກ (Pin Widget)', widGuide:'ວິທີຕິດຕັ້ງ', widSync:'Sync ຂໍ້ມູນ', widSynced:'ຊິ້ງຂໍ້ມູນປະຕິທິນແລ້ວ', widNoPhra:'ບໍ່ມີວັນພຣະມື້ນີ້', widIsPhra:'ມື້ນີ້ແມ່ນວັນພຣະ', widNextPhra:'ວັນພຣະຖັດໄປ', widFeatH:'ຄຸນສົມບັດຂອງ ວິດເຈດ',
+  widF1:'ວັນພຣະ ແລະ ວັນບຸນປະເພນີ', widF1S:'ສະແດງດອກບົວ 🌸 ແລະ ໄຮໄລ້ວົງມົນສີເຫຼືອງທອງໃນວັນພຣະ', widF2:'ວັນສຳຄັນທາງສາສນາ', widF2S:'ສະແດງຈຸດສີສົ້ມແຈ້ງເຕືອນວັນບຸນ ແລະ ວັນສຳຄັນປະຈຳປີ', widF3:'ວັນເສົາ ແລະ ວັນອາທິດ ສີແດງ', widF3S:'ເນັ້ນສີແດງໃນວັນທ້າຍອາທິດ ຄືກັນກັບໜ້າປະຕິທິນໃນແອັບ', widF4:'ກົດແລ້ວເປີດປະຕິທິນທັນທີ', widF4S:'ແຕະທີ່ຕົວຢ່າງວິດເຈດເພື່ອເປີດໜ້າປະຕິທິນເຕັມຮູບແບບ',
+  widGuideT:'ວິທີເພີ່ມໃສ່ໜ້າຈໍຫຼັກ', widGuideBody:'• Android (Chrome): ກົດເມນູ ⋮ ດ້ານຂວາເທິງ → ເລືອກ “ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ / Install app”.\n• iPhone (Safari): ກົດປຸ່ມ Share → ເລືອກ “Add to Home Screen”.\n• ເພື່ອໃຫ້ວັນພຣະຂຶ້ນໃນ Widget ປະຕິທິນຂອງໂທລະສັບ: ກົດ “ເພີ່ມໃສ່ປະຕິທິນ (.ics)” ໃນໜ້າປະຕິທິນ.\n• ໝາຍເຫດ: Widget ໜ້າຈໍແທ້ຂອງ Android ຕ້ອງຕິດຕັ້ງຜ່ານແອັບ APK (Native).',
+  mNotis:'ແຈ້ງເຕືອນ', notiSub:'ໂອນບໍລິຈາກ & ວັນສຳຄັນ', notiEmpty:'ຍັງບໍ່ມີການແຈ້ງເຕືອນ', notiClear:'ລ້າງທັງໝົດ', notiDonT:'ຮ່ວມໂມທະນາບຸນ', notiPhraToday:'ມື້ນີ້ວັນສິນ ຕັ້ງຈິດໃຈ ສ້າງບຸນກຸສົນ', notiPhraTmr:'ມື້ອື່ນວັນສິນ ຕັ້ງຈິດໃຈ ສ້າງບຸນກຸສົນ', notiDayToday:'ມື້ນີ້ວັນສຳຄັນ', notiDayTmr:'ມື້ອື່ນວັນສຳຄັນ', notiJust:'ຫາກໍ'
 });
 Object.assign(L.th, { meditation:'สมาธิ', dnDhamma:'ธรรมะวันนี้', dnSpecial:'วันสำคัญวันนี้', dnMore:'อ่านเพิ่ม', dnEarlier:'ข่าววันก่อน',
   donPageT:'ร่วมสนับสนุน', donInfoH:'ข้อมูลการบริจาค', donDonorL:'ชื่อและนามสกุล', donDonorPh:'ใส่ชื่อผู้บริจาค (ไม่ใส่ก็ได้)', donAmtL:'จำนวนเงิน', donNotePh:'คำอุทิศบุญ / หมายเหตุ (ไม่บังคับ)', donNoteF:'หมายเหตุ / คำอุทิศบุญ',
@@ -172,7 +178,13 @@ Object.assign(L.th, { meditation:'สมาธิ', dnDhamma:'ธรรมะว
   rdHead:'หมวดหมู่', rdCount:'{n} รายการ', rdAddCat:'เพิ่มหมวด', rdEditCat:'แก้ไขหมวด', rdCatName:'ชื่อหมวด', rdCatSub:'คำอธิบายสั้น', rdCatIc:'ไอคอน', rdCatCol:'สี', rdDelCat:'ลบหมวดนี้', rdDelCatW:'ลบหมวดนี้และบทอ่านทั้งหมด {n} รายการไหม?',
   rdAddItem:'เพิ่มบทอ่าน', rdEditItem:'แก้ไขบทอ่าน', rdItemTitle:'หัวข้อบทอ่าน', rdItemBody:'เนื้อหา (รักษาการขึ้นบรรทัดใหม่)', rdItemMins:'เวลาอ่าน (นาที, ไม่ใส่ = คำนวณเอง)', rdItemCat:'หมวดหมู่', rdEmpty:'ยังไม่มีบทอ่านในหมวดนี้', rdNoFav:'ยังไม่มีรายการโปรดในหมวดนี้', rdMin:'นาที', rdNew:'NEW', rdSearchPh:'ค้นหาบทอ่าน…',
   rdLight:'สว่าง', rdSepia:'เหลือง', rdDark:'มืด', rdAuto:'เลื่อนอัตโนมัติ', rdSpeed:'ความเร็ว', rdSaved:'บันทึกตำแหน่งอ่านแล้ว', rdBookmark:'บันทึกตำแหน่ง', rdNoCats:'ยังไม่มีหมวดหมู่ กด “เพิ่มหมวด” เพื่อเริ่มต้น', rdCatReset:'ใช้ 6 หมวดหมู่เริ่มต้น', rdItems:'บทอ่าน', rdBodyPh:'วางบทสวดหรือบทอ่านที่นี่…',
-  rdSet:'การตั้งค่าการอ่าน', rdReset:'ค่าเริ่มต้น', rdResetDone:'คืนค่าเริ่มต้นแล้ว', rdLineSp:'ระยะห่างระหว่างบรรทัด', rdCharSp:'ระยะห่างระหว่างท่อน 1–2', rdBgCol:'สีพื้นหลัง', rdColWhite:'สีขาว', rdColCream:'สีครีม', rdColBrown:'สีน้ำตาล', rdColDark:'สีมืด', rdAlignH:'การจัดวางข้อความ', rdAlLeft:'ซ้าย', rdAlCenter:'กลาง', rdAlJust:'เต็มแนว'
+  rdSet:'การตั้งค่าการอ่าน', rdReset:'ค่าเริ่มต้น', rdResetDone:'คืนค่าเริ่มต้นแล้ว', rdLineSp:'ระยะห่างระหว่างบรรทัด', rdCharSp:'ระยะห่างระหว่างท่อน 1–2', rdBgCol:'สีพื้นหลัง', rdColWhite:'สีขาว', rdColCream:'สีครีม', rdColBrown:'สีน้ำตาล', rdColDark:'สีมืด', rdAlignH:'การจัดวางข้อความ', rdAlLeft:'ซ้าย', rdAlCenter:'กลาง', rdAlJust:'เต็มแนว',
+  darkMode:'โหมดมืด', darkOn:'เปิดใช้งานอยู่', darkOff:'ปิดใช้งานอยู่',
+  mDonors:'รายชื่อผู้บริจาค', donorsT:'สนับสนุน', donTotal:'ยอดบริจาคทั้งหมด', donTop:'ผู้บริจาคสูงสุด', donEmpty:'ยังไม่มีรายชื่อผู้บริจาค', donFirst:'ร่วมบริจาคเป็นคนแรก', donAddD:'เพิ่มผู้บริจาค', donEditD:'แก้ไขข้อมูลผู้บริจาค', donAnon:'ไม่ระบุชื่อ', donMyRank:'อันดับของฉัน', donGoBtn:'บริจาค', donCnt:'{n} รายการ', donDateL:'วันที่ / เวลา',
+  mWidget:'วิดเจ็ต ปฏิทิน', mWidgetS:'ตั้งค่า & เพิ่มใส่หน้าจอหลัก', widTitle:'ตั้งค่า & เพิ่ม ปฏิทิน ใส่หน้าจอ', widMid:'กลาง (4x2)', widLg:'ใหญ่ (4x4)', widSm:'เล็ก (2x2)', widPin:'เพิ่ม วิดเจ็ต ใส่หน้าจอหลัก (Pin Widget)', widGuide:'วิธีติดตั้ง', widSync:'Sync ข้อมูล', widSynced:'ซิงก์ข้อมูลปฏิทินแล้ว', widNoPhra:'ไม่มีวันพระวันนี้', widIsPhra:'วันนี้เป็นวันพระ', widNextPhra:'วันพระถัดไป', widFeatH:'คุณสมบัติของ วิดเจ็ต',
+  widF1:'วันพระ และ วันบุญประเพณี', widF1S:'แสดงดอกบัว 🌸 และไฮไลต์วงกลมสีเหลืองทองในวันพระ', widF2:'วันสำคัญทางศาสนา', widF2S:'แสดงจุดสีส้มแจ้งเตือนวันบุญและวันสำคัญประจำปี', widF3:'วันเสาร์ และ วันอาทิตย์ สีแดง', widF3S:'เน้นสีแดงในวันหยุดสุดสัปดาห์เหมือนหน้าปฏิทินในแอป', widF4:'กดแล้วเปิดปฏิทินทันที', widF4S:'แตะที่ตัวอย่างวิดเจ็ตเพื่อเปิดหน้าปฏิทินเต็มรูปแบบ',
+  widGuideT:'วิธีเพิ่มใส่หน้าจอหลัก', widGuideBody:'• Android (Chrome): กดเมนู ⋮ มุมขวาบน → เลือก “เพิ่มลงในหน้าจอหลัก / ติดตั้งแอป”.\n• iPhone (Safari): กดปุ่ม Share → เลือก “Add to Home Screen”.\n• เพื่อให้วันพระขึ้นใน Widget ปฏิทินของมือถือ: กด “เพิ่มลงปฏิทิน (.ics)” ในหน้าปฏิทิน.\n• หมายเหตุ: Widget หน้าจอจริงของ Android ต้องติดตั้งผ่านแอป APK (Native).',
+  mNotis:'แจ้งเตือน', notiSub:'โอนบริจาค & วันสำคัญ', notiEmpty:'ยังไม่มีการแจ้งเตือน', notiClear:'ล้างทั้งหมด', notiDonT:'ร่วมอนุโมทนาบุญ', notiPhraToday:'วันนี้วันพระ ตั้งจิตใจ สร้างบุญกุศล', notiPhraTmr:'พรุ่งนี้วันพระ ตั้งจิตใจ สร้างบุญกุศล', notiDayToday:'วันนี้วันสำคัญ', notiDayTmr:'พรุ่งนี้วันสำคัญ', notiJust:'เมื่อสักครู่'
 });
 Object.assign(L.en, { meditation:'Meditation', dnDhamma:'Today\'s Dhamma', dnSpecial:'A special day today', dnMore:'Read more', dnEarlier:'Earlier days',
   donPageT:'Support Us', donInfoH:'Donation Details', donDonorL:'Full name', donDonorPh:'Your name (optional)', donAmtL:'Amount', donNotePh:'Dedication / note (optional)', donNoteF:'Note / dedication',
@@ -192,7 +204,13 @@ Object.assign(L.en, { meditation:'Meditation', dnDhamma:'Today\'s Dhamma', dnSpe
   rdHead:'Categories', rdCount:'{n} items', rdAddCat:'Add category', rdEditCat:'Edit category', rdCatName:'Category name', rdCatSub:'Short subtitle', rdCatIc:'Icon', rdCatCol:'Color', rdDelCat:'Delete category', rdDelCatW:'Delete this category and all {n} reading items inside?',
   rdAddItem:'Add reading', rdEditItem:'Edit reading', rdItemTitle:'Title', rdItemBody:'Content (line breaks preserved)', rdItemMins:'Reading time (min, optional)', rdItemCat:'Category', rdEmpty:'No readings in this category yet', rdNoFav:'No favorites in this category yet', rdMin:'min', rdNew:'NEW', rdSearchPh:'Search readings…',
   rdLight:'Light', rdSepia:'Sepia', rdDark:'Dark', rdAuto:'Auto-scroll', rdSpeed:'Speed', rdSaved:'Bookmark saved', rdBookmark:'Bookmark', rdNoCats:'No categories yet. Tap Add category to start.', rdCatReset:'Use 6 starter categories', rdItems:'Readings', rdBodyPh:'Paste chanting or reading text here…',
-  rdSet:'Reading settings', rdReset:'Defaults', rdResetDone:'Reset to defaults', rdLineSp:'Line spacing', rdCharSp:'Gap between verse halves', rdBgCol:'Background color', rdColWhite:'White', rdColCream:'Cream', rdColBrown:'Sepia', rdColDark:'Dark', rdAlignH:'Text alignment', rdAlLeft:'Left', rdAlCenter:'Center', rdAlJust:'Justify'
+  rdSet:'Reading settings', rdReset:'Defaults', rdResetDone:'Reset to defaults', rdLineSp:'Line spacing', rdCharSp:'Gap between verse halves', rdBgCol:'Background color', rdColWhite:'White', rdColCream:'Cream', rdColBrown:'Sepia', rdColDark:'Dark', rdAlignH:'Text alignment', rdAlLeft:'Left', rdAlCenter:'Center', rdAlJust:'Justify',
+  darkMode:'Dark mode', darkOn:'Enabled', darkOff:'Disabled',
+  mDonors:'Donor list', donorsT:'Support', donTotal:'Total donations', donTop:'Top donors', donEmpty:'No donors listed yet', donFirst:'Be the first to donate', donAddD:'Add donor', donEditD:'Edit donor', donAnon:'Anonymous', donMyRank:'My Rank', donGoBtn:'Donate', donCnt:'{n} entries', donDateL:'Date / time',
+  mWidget:'Calendar widget', mWidgetS:'Configure & add to home screen', widTitle:'Calendar Widget Setup', widMid:'Medium (4x2)', widLg:'Large (4x4)', widSm:'Small (2x2)', widPin:'Add Widget to Home Screen', widGuide:'How to install', widSync:'Sync data', widSynced:'Calendar data synced', widNoPhra:'Not a Wan Phra today', widIsPhra:'Today is Wan Phra', widNextPhra:'Next Wan Phra', widFeatH:'Widget Features',
+  widF1:'Wan Phra & Buddhist days', widF1S:'Highlights sacred lunar days with gold ring and lotus', widF2:'Important religious days', widF2S:'Shows orange indicator dots for annual Buddhist holidays', widF3:'Red weekends', widF3S:'Highlights Saturdays and Sundays in red like the full calendar', widF4:'Tap to open calendar', widF4S:'Tap the preview card to launch the full Buddhist calendar',
+  widGuideT:'Add to Home Screen Guide', widGuideBody:'• Android (Chrome): tap ⋮ menu → “Add to Home screen / Install app”.\n• iPhone (Safari): tap Share → “Add to Home Screen”.\n• To show Wan Phra inside your phone’s native Calendar widget: tap “Add to calendar (.ics)” in the Calendar page.\n• Note: True native Android home-screen widgets require an installed APK wrapper.',
+  mNotis:'Notifications', notiSub:'Donations & sacred days', notiEmpty:'No notifications yet', notiClear:'Clear all', notiDonT:'Donation received', notiPhraToday:'Today is Wan Phra — cultivate merit', notiPhraTmr:'Tomorrow is Wan Phra — cultivate merit', notiDayToday:'Important day today', notiDayTmr:'Important day tomorrow', notiJust:'Just now'
 });
 const KEYSTEPS = {
  lo: ['ເປີດລິ້ງນີ້ ແລ້ວເຂົ້າລະບົບ GitHub: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ສ້າງກະແຈໃໝ່</a>',
@@ -372,7 +390,12 @@ const IC = {
  palette: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>',
  alignL: '<svg viewBox="0 0 24 24"><path d="M3 5h18v2H3V5zm0 4h12v2H3V9zm0 4h18v2H3v-2zm0 4h12v2H3v-2z"/></svg>',
  alignC: '<svg viewBox="0 0 24 24"><path d="M3 5h18v2H3V5zm3 4h12v2H6V9zm-3 4h18v2H3v-2zm3 4h12v2H6v-2z"/></svg>',
- alignJ: '<svg viewBox="0 0 24 24"><path d="M3 5h18v2H3V5zm0 4h18v2H3V9zm0 4h18v2H3v-2zm0 4h18v2H3v-2z"/></svg>'
+ alignJ: '<svg viewBox="0 0 24 24"><path d="M3 5h18v2H3V5zm0 4h18v2H3V9zm0 4h18v2H3v-2zm0 4h18v2H3v-2z"/></svg>',
+ sun: '<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 18a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM4.22 5.64l1.42-1.42 1.41 1.41-1.41 1.42-1.42-1.41zm12.73 12.73l1.41-1.41 1.42 1.41-1.42 1.42-1.41-1.42zM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm17 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM5.64 19.78l-1.42-1.42 1.41-1.41 1.42 1.41-1.41 1.42zM18.36 7.05l-1.41-1.42 1.41-1.41 1.42 1.41-1.42 1.42z"/></svg>',
+ widget: '<svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm11 1 7-1-1 7-6-6z"/></svg>',
+ help: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 16h-2v-2h2v2zm1.07-7.75-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7a4 4 0 0 1 8 0c0 .88-.36 1.68-.93 2.25z"/></svg>',
+ pin: '<svg viewBox="0 0 24 24"><path d="M17 1H7a2 2 0 0 0-2 2v4h2V4h10v16H7v-3H5v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm-5 12.5 4-4-1.4-1.4-1.6 1.6V6h-2v3.7L9.4 8.1 8 9.5l4 4z"/></svg>',
+ heartHand: '<svg viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3z"/></svg>'
 };
 function sheet(html, opts = {}) {
  const s = document.createElement('div'); s.className = opts.drawer ? 'scrim dr' : 'scrim';
@@ -1339,6 +1362,18 @@ const donHist = () => { const a = LS.get('donHist', []); return Array.isArray(a)
 function pushDonHist(entry) {
  const a = [entry, ...donHist()].slice(0, 30);
  LS.set('donHist', a);
+ try {
+  if (typeof addNoti === 'function') {
+   addNoti({
+    id: 'don:' + (entry.ref || entry.at || Date.now()),
+    kind: 'don',
+    title: t('notiDonT'),
+    line1: entry.name || t('donAnon'),
+    line2: entry.amount > 0 ? fmtKip(entry.amount) : '',
+    at: entry.at || Date.now()
+   }, true);
+  }
+ } catch (e) {}
 }
 function donSlipContacts() {
  const out = [];
@@ -3206,13 +3241,31 @@ function menuDrawer() {
  const show = k => owner || k === 'news' || (k === 'contact' ? !!m.contact.trim() : m[k].length > 0);
  const it = (id, ic, k, sub) => `<button class="dr-it" data-m="${id}">${ic}<span><b>${esc(t(k))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
  const nsub = up && (!nw || (nw.at || 0) < Date.now() - 3 * DAYMS) ? evName(up) + ' · ' + relTxt(up.date) : nw ? nw.t : '';
+ const unread = unreadNotisCount();
+ const ds = donorsAll(), dTot = ds.reduce((a, x) => a + (+x.amount || 0), 0);
+ const dSub = ds.length ? (fmtKip(dTot) + ' · ' + t('donCnt').replace('{n}', ds.length)) : t('donEmpty');
+ const dark = isDark();
  const items = [show('news') && it('news', IC.news, 'mNews', nsub), show('contact') && it('contact', IC.phone, 'mContactOnly'), show('groups') && it('groups', IC.chat, 'mGroupOnly'), it('set', IC.globe, 'settings', t('language') + ' · ' + t('fontSize') + ' · ' + t('mUpd'))].filter(Boolean);
- const ln = (LANGS.find(x => x[0] === lang) || LANGS[0])[1], td = dOf(todayISO());
+ const td = dOf(todayISO());
  const s = sheet(`<div class="dr-hd"><div class="dr-logo"><img src="icons/logo.png" alt=""></div><b>${esc(nm(C.app.name) || APPNAME[lang])}</b><div class="orn"><i></i>${IC.lotus}<i></i></div><small lang="lo" class="dtag">${TAGLINE.split(' ຊຶ່ງ').map((x, i) => `<span>${esc(i ? 'ຊຶ່ງ' + x : x)}</span>`).join('')}</small>${owner ? `<span class="badge">${esc(t('owner'))}</span>` : ''}</div>
+  <button type="button" class="dr-card" id="drTheme"><span class="dr-ic" id="drThIc">${dark ? IC.moon : IC.sun}</span><span class="dr-ct"><b>${esc(t('darkMode'))}</b><small id="drThSub">${esc(t(dark ? 'darkOn' : 'darkOff'))}</small></span><span class="dr-sw ${dark ? 'on' : ''}" id="drThSw"><i></i></span></button>
+  <button type="button" class="dr-card" data-m="notis"><span class="dr-ic">${IC.bell}</span><span class="dr-ct"><b>${esc(t('mNotis'))}</b><small>${esc(t('notiSub'))}</small></span>${unread ? `<span class="dr-nb">${unread > 99 ? '99+' : unread}</span>` : ''}</button>
+  <button type="button" class="dr-card" data-m="donors"><span class="dr-ic">${IC.gift}</span><span class="dr-ct"><b>${esc(t('mDonors'))}</b><small>${esc(dSub)}</small></span></button>
+  <button type="button" class="dr-card" data-m="widget"><span class="dr-ic">${IC.widget}</span><span class="dr-ct"><b>${esc(t('mWidget'))}</b><small>${esc(t('mWidgetS'))}</small></span></button>
+  <div class="dr-sep"></div>
   ${items.join('')}<div class="dr-sep"></div>
   <div class="dcal" id="dCal">${calCardHTML(td.getFullYear(), td.getMonth())}</div>
   <div class="dr-ver">${esc(t('version'))} ${VER}</div>`, { drawer: true });
+ const thBtn = s.q('#drTheme');
+ if (thBtn) thBtn.onclick = e => {
+  e.stopPropagation();
+  const nextDark = toggleTheme();
+  s.q('#drThIc').innerHTML = nextDark ? IC.moon : IC.sun;
+  s.q('#drThSub').textContent = t(nextDark ? 'darkOn' : 'darkOff');
+  s.q('#drThSw').classList.toggle('on', nextDark);
+ };
  s.onclick = e => {
+  if (e.target.closest('#drTheme')) return;
   const c = e.target.closest('[data-day],[data-cn],[data-cy],[data-cmo]');
   if (c) { const d = c.dataset;
    if (d.day) return daySheet(d.day);
@@ -3221,8 +3274,353 @@ function menuDrawer() {
    if (d.cmo) { const [y, mm] = d.cmo.split('-').map(Number); done(s); return openCal('month', y, mm); }
   }
   const b = e.target.closest('[data-m]'); if (!b) return; const k = b.dataset.m; done(s);
-  if (k === 'news') newsSheet(); else if (k === 'chat') openChat(); else if (k === 'groups' || k === 'contact') linksSheet(k); else if (k === 'set') settingsSheet(); else if (k === 'lang') langSheet(); else checkUpd();
+  if (k === 'news') newsSheet(); else if (k === 'notis') openNotisSheet(); else if (k === 'donors') openDonorsPage(); else if (k === 'widget') openWidgetPage(); else if (k === 'chat') openChat(); else if (k === 'groups' || k === 'contact') linksSheet(k); else if (k === 'set') settingsSheet(); else if (k === 'lang') langSheet(); else checkUpd();
  };
+}
+
+/* ---------- theme (dark / light) ---------- */
+const isDark = () => LS.get('theme', 'dark') !== 'light';
+function applyTheme() {
+ const dark = isDark();
+ document.body.classList.toggle('light', !dark);
+ document.documentElement.classList.toggle('light-bg', !dark);
+ const mt = document.querySelector('meta[name="theme-color"]');
+ if (mt) mt.setAttribute('content', dark ? '#14110d' : '#faf5ef');
+}
+function toggleTheme() {
+ const next = isDark() ? 'light' : 'dark';
+ LS.set('theme', next);
+ applyTheme();
+ return next === 'dark';
+}
+
+/* ---------- in-app notifications (donations + sacred Buddhist calendar days) ---------- */
+const getNotis = () => { const a = LS.get('notis', []); return Array.isArray(a) ? a : []; };
+const saveNotis = a => { LS.set('notis', a.slice(0, 50)); updNotiBadge(); };
+const unreadNotisCount = () => getNotis().filter(x => !x.read).length;
+function updNotiBadge() {
+ const el = $('#notiDot'); if (!el) return;
+ const n = unreadNotisCount();
+ el.textContent = n > 99 ? '99+' : String(n);
+ el.classList.toggle('hide', n === 0);
+}
+function addNoti(item, live) {
+ const list = getNotis();
+ if (item.id && list.some(x => x.id === item.id)) return false;
+ list.unshift({ ...item, read: false, at: item.at || Date.now() });
+ saveNotis(list);
+ if (live) {
+  const msg = item.title + (item.line1 ? ' · ' + item.line1 : '') + (item.line2 ? ' · ' + item.line2 : '');
+  toast(msg, 4500);
+  if (dailyOn() && 'serviceWorker' in navigator) {
+   navigator.serviceWorker.ready.then(reg => {
+    reg.showNotification(item.title, {
+     body: [item.line1, item.line2].filter(Boolean).join('\n'),
+     tag: item.id || 'dw-noti',
+     icon: 'icons/app-192.png',
+     badge: 'icons/app-favicon-64.png'
+    }).catch(() => {});
+   }).catch(() => {});
+  }
+ }
+ return true;
+}
+function syncAppNotis(showToast) {
+ let added = 0;
+ // 1. Sacred Buddhist days: today & tomorrow
+ const td = todayISO(), tmr = isoN(dnum(td) + 1);
+ const checkDay = (iso, isToday) => {
+  const l = lunarOf(iso), its = dayItems(iso);
+  if (!((l && l.phra) || its.length)) return;
+  const lunarDesc = l ? lunarTxt(l, iso) : '';
+  const isPhra = !!(l && l.phra);
+  const title = isPhra ? t(isToday ? 'notiPhraToday' : 'notiPhraTmr') : t(isToday ? 'notiDayToday' : 'notiDayTmr');
+  const line1 = (isPhra ? '🌓 ' : '✨ ') + (its.length ? its.map(evName).join(' · ') : lunarDesc);
+  const line2 = its.length && lunarDesc ? lunarDesc : '';
+  if (addNoti({ id: 'cal:' + iso + ':' + (isToday ? 'td' : 'tmr'), kind: 'cal', iso, title, line1, line2, at: Date.now() }, false)) added++;
+ };
+ checkDay(td, true);
+ checkDay(tmr, false);
+ // 2. New donors added into catalog.json
+ const catDonors = (C && C.donate && Array.isArray(C.donate.donors)) ? C.donate.donors : [];
+ const seenIds = new Set(LS.get('seenDonIds', []));
+ const firstSeed = seenIds.size === 0 && !LS.get('donSeeded', 0);
+ for (const d of catDonors) {
+  const key = d.id || d.ref || (d.name + ':' + d.amount + ':' + d.at);
+  if (seenIds.has(key)) continue;
+  seenIds.add(key);
+  if (addNoti({ id: 'don:' + key, kind: 'don', title: t('notiDonT'), line1: d.name || t('donAnon'), line2: d.amount > 0 ? fmtKip(d.amount) : '', at: d.at || Date.now() }, !firstSeed)) added++;
+ }
+ LS.set('seenDonIds', [...seenIds].slice(-300));
+ LS.set('donSeeded', 1);
+ updNotiBadge();
+ if (showToast) toast(t('widSynced') + (added ? ' (+' + added + ')' : ''), 3000);
+ return added;
+}
+function relNotiTime(ts) {
+ const sec = Math.max(0, Math.floor((Date.now() - (ts || Date.now())) / 1000));
+ if (sec < 60) return t('notiJust');
+ const m = Math.floor(sec / 60); if (m < 60) return m + 'm';
+ const h = Math.floor(m / 60); if (h < 24) return h + 'h';
+ return Math.floor(h / 24) + 'd';
+}
+function openNotisSheet() {
+ syncAppNotis(false);
+ const list = getNotis();
+ const s = sheet(`<div class="nt-box">
+   <div class="nt-top">
+    <img class="nt-logo" src="icons/logo.png" alt="">
+    <b>${esc(nm(C.app.name) || APPNAME[lang])}</b>
+    ${list.length ? `<button type="button" class="nt-clr" id="ntClr">${esc(t('notiClear'))}</button>` : ''}
+   </div>
+   <div id="ntList">${list.length ? list.map((x, i) => `<button type="button" class="nt-item ${x.read ? '' : 'unread'}" data-ni="${i}">
+     <div class="nt-body">
+      <div class="nt-time">${esc(relNotiTime(x.at))}</div>
+      <div class="nt-title">${esc(x.title)}</div>
+      ${x.line1 ? `<div class="nt-line">${esc(x.line1)}</div>` : ''}
+      ${x.line2 ? `<div class="nt-line ${x.kind === 'don' ? 'amt' : ''}">${esc(x.line2)}</div>` : ''}
+     </div>
+     <span class="nt-chev">${IC.up}</span>
+    </button>`).join('') : `<div class="nt-empty">${esc(t('notiEmpty'))}</div>`}</div>
+  </div>
+  <button type="button" class="row" id="ntDaily"><span class="ic">${IC.bell}</span><span class="tt"><b>${esc(t('dailyT'))}</b><small>${esc(t('dailyS'))}</small></span><span class="badge ${dailyOn() ? '' : 'off'}">${esc(t(dailyOn() ? 'dailyOn' : 'dailyOff'))}</span></button>
+  <button type="button" class="btn" id="ntClose">${esc(t('close'))}</button>`);
+ // Mark all as read when opened
+ if (list.some(x => !x.read)) {
+  saveNotis(list.map(x => ({ ...x, read: true })));
+ }
+ s.q('#ntClose').onclick = () => done(s);
+ const clr = s.q('#ntClr');
+ if (clr) clr.onclick = () => { saveNotis([]); s.q('#ntList').innerHTML = `<div class="nt-empty">${esc(t('notiEmpty'))}</div>`; clr.remove(); };
+ s.q('#ntDaily').onclick = async () => { await dailyToggle(); const b = s.q('#ntDaily .badge'); if (b) { b.textContent = t(dailyOn() ? 'dailyOn' : 'dailyOff'); b.classList.toggle('off', !dailyOn()); } };
+ s.querySelectorAll('[data-ni]').forEach(btn => btn.onclick = () => {
+  const x = list[+btn.dataset.ni]; if (!x) return;
+  done(s);
+  if (x.kind === 'don') openDonorsPage();
+  else if (x.kind === 'cal' && x.iso) daySheet(x.iso);
+ });
+}
+
+/* ---------- donor list & leaderboard (ref image 4) ---------- */
+function donorsAll() {
+ const map = new Map();
+ const add = (x, fromCat) => {
+  if (!x) return;
+  const amt = Math.max(0, Math.round(+x.amount || 0));
+  if (!amt && !x.name) return;
+  const key = x.ref || x.id || (String(x.name || '') + '|' + amt + '|' + (x.at || 0));
+  if (map.has(key) && !fromCat) return;
+  map.set(key, {
+   id: x.id || key,
+   ref: x.ref || '',
+   name: String(x.name || '').trim() || t('donAnon'),
+   amount: amt,
+   note: String(x.note || '').trim(),
+   at: +x.at || 0,
+   fromCat: !!fromCat
+  });
+ };
+ for (const h of donHist()) add(h, false);
+ const catList = (C && C.donate && Array.isArray(C.donate.donors)) ? C.donate.donors : [];
+ for (const d of catList) add(d, true);
+ return [...map.values()].sort((a, b) => (b.amount - a.amount) || ((b.at || 0) - (a.at || 0)));
+}
+const fmtDonTime = ts => {
+ if (!ts) return '';
+ try {
+  const d = new Date(ts);
+  const dd = String(d.getDate()).padStart(2, '0'), mm = String(d.getMonth() + 1).padStart(2, '0'), yy = d.getFullYear();
+  const hh = String(d.getHours()).padStart(2, '0'), mi = String(d.getMinutes()).padStart(2, '0');
+  return `${dd}/${mm}/${yy} ${hh}:${mi}`;
+ } catch (e) { return ''; }
+};
+const initChar = name => {
+ const s = String(name || '?').trim();
+ return s ? Array.from(s)[0] : '?';
+};
+function donorForm(existing, onDone) {
+ if (!owner) return;
+ const dt = existing && existing.at ? new Date(existing.at) : new Date();
+ const isoLocal = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+ const s = sheet(`<h2>${esc(t(existing ? 'donEditD' : 'donAddD'))}</h2>
+  <div class="fld"><label>${esc(t('donDonorL'))}</label><input id="dfN" maxlength="80" value="${esc(existing ? existing.name : '')}" placeholder="${esc(t('donAnon'))}"></div>
+  <div class="fld"><label>${esc(t('donAmtL'))} (${esc(t('donKip'))})</label><input id="dfA" type="number" inputmode="numeric" value="${existing ? existing.amount : ''}" placeholder="50000"></div>
+  <div class="fld"><label>${esc(t('donNoteF'))}</label><input id="dfNt" maxlength="200" value="${esc(existing ? existing.note : '')}"></div>
+  <div class="fld"><label>${esc(t('donDateL'))}</label><input id="dfD" type="datetime-local" value="${isoLocal}"></div>
+  <button type="button" class="btn pri" id="dfS">${esc(t('save'))}</button>
+  ${existing && existing.fromCat ? `<button type="button" class="btn red" id="dfX">${esc(t('del'))}</button>` : ''}
+  <button type="button" class="btn" id="dfC">${esc(t('cancel'))}</button>`);
+ s.q('#dfC').onclick = () => done(s);
+ s.q('#dfS').onclick = async () => {
+  const name = s.q('#dfN').value.trim() || t('donAnon');
+  const amount = Math.max(0, Math.round(+s.q('#dfA').value || 0));
+  const note = s.q('#dfNt').value.trim();
+  const at = s.q('#dfD').value ? new Date(s.q('#dfD').value).getTime() : Date.now();
+  if (!amount) { toast(t('donSlipNeedAmt')); return; }
+  done(s);
+  await save(c => {
+   if (!c.donate) c.donate = {};
+   if (!Array.isArray(c.donate.donors)) c.donate.donors = [];
+   if (existing && existing.fromCat) {
+    const idx = c.donate.donors.findIndex(z => z.id === existing.id);
+    if (idx >= 0) c.donate.donors[idx] = { ...c.donate.donors[idx], name, amount, note, at };
+   } else {
+    c.donate.donors.push({ id: 'dn_' + uid(), name, amount, note, at });
+   }
+  }, 'donor save');
+  onDone && onDone();
+ };
+ const dx = s.q('#dfX');
+ if (dx) dx.onclick = async () => {
+  if (!confirmDel(existing.name)) return;
+  done(s);
+  await save(c => {
+   if (c.donate && Array.isArray(c.donate.donors)) c.donate.donors = c.donate.donors.filter(z => z.id !== existing.id);
+  }, 'donor delete');
+  onDone && onDone();
+ };
+}
+function openDonorsPage() {
+ let pg = $('#donorsPage');
+ if (!pg) { pg = document.createElement('div'); pg.className = 'page'; pg.id = 'donorsPage'; document.body.appendChild(pg); pushH({ pg: 1 }); stack.push({ close: () => pg.remove() }); }
+ const draw = () => {
+  const list = donorsAll();
+  const total = list.reduce((a, x) => a + (+x.amount || 0), 0);
+  const top3 = list.slice(0, 3), rest = list.slice(3);
+  const myName = (LS.get('dname', '') || '').trim().toLowerCase();
+  const myHistRefs = new Set(donHist().map(x => x.ref).filter(Boolean));
+  const myIdx = list.findIndex(x => (x.ref && myHistRefs.has(x.ref)) || (myName && x.name.toLowerCase() === myName));
+  const me = myIdx >= 0 ? list[myIdx] : null;
+  const podCard = (x, rank) => x ? `<div class="dn-p r${rank}" data-di="${rank - 1}">
+     ${rank === 1 ? '<div class="dn-crown">🏅</div>' : ''}
+     <div class="dn-med">VIP<span class="dn-rk">${rank}</span></div>
+     <b>${esc(x.name)}</b>
+     <small>${Number(x.amount || 0).toLocaleString('en-US')}</small>
+    </div>` : '<div></div>';
+  pg.innerHTML = `<header><button class="ib" id="dnBack">${IC.back}</button><h1>${esc(t('donorsT'))}</h1>${owner ? `<button class="ib" id="dnAdd" aria-label="${esc(t('donAddD'))}">${IC.add}</button>` : '<span style="width:44px"></span>'}</header>
+   <div class="dn-wrap">
+    <div class="dn-total">
+     <small>${esc(t('donTotal'))}</small>
+     <b>${Number(total).toLocaleString('en-US')} LAK</b>
+     <span>${esc(t('donCnt').replace('{n}', list.length))}</span>
+    </div>
+    ${list.length ? `<div class="dn-h">${esc(t('donTop'))}</div>
+     <div class="dn-pod">${podCard(top3[1], 2)}${podCard(top3[0], 1)}${podCard(top3[2], 3)}</div>
+     ${rest.map((x, i) => `<button type="button" class="dn-row" data-di="${i + 3}">
+       <span class="dn-num">#${i + 4}</span>
+       <span class="dn-av">${esc(initChar(x.name))}</span>
+       <span class="dn-info"><b>${esc(x.name)}</b><small>${esc(fmtDonTime(x.at) || x.note || '')}</small></span>
+       <span class="dn-amt">${esc(fmtKip(x.amount))}</span>
+      </button>`).join('')}`
+    : `<div class="empty">${esc(t('donEmpty'))}<br><button type="button" class="btn pri" id="dnFirst" style="margin-top:14px">${IC.heartHand} ${esc(t('donFirst'))}</button></div>`}
+   </div>
+   <div class="dn-fab ${me ? '' : 'no-my'}"><span>${esc(t('donGoBtn'))}</span><button type="button" id="dnGo" aria-label="${esc(t('donGoBtn'))}">${IC.heartHand}</button></div>
+   ${me ? `<div class="dn-my"><div class="mr"><small>${esc(t('donMyRank'))}</small><b>#${myIdx + 1}</b></div><span class="dn-av">${esc(initChar(me.name))}</span><span class="dn-info"><b>${esc(me.name)}</b><small class="dn-amt">${esc(fmtKip(me.amount))}</small></span></div>` : ''}`;
+  pg.querySelector('#dnBack').onclick = () => history.back();
+  pg.querySelector('#dnGo').onclick = () => donateSheet();
+  const fBtn = pg.querySelector('#dnFirst'); if (fBtn) fBtn.onclick = () => donateSheet();
+  const addB = pg.querySelector('#dnAdd'); if (addB) addB.onclick = () => donorForm(null, draw);
+  if (owner) pg.querySelectorAll('[data-di]').forEach(el => el.onclick = () => {
+   const d = list[+el.dataset.di]; if (d && d.fromCat) donorForm(d, draw);
+  });
+ };
+ draw();
+ // Optional: silently fetch donors from slip-backend.gs if implemented
+ const sUrl = donSlipUrl();
+ if (sUrl && navigator.onLine) {
+  chatCall({ a: 'donors' }, sUrl).then(res => {
+   if (res && res.ok && Array.isArray(res.donors) && res.donors.length && document.body.contains(pg)) {
+    if (!C.donate) C.donate = {};
+    C.donate.donors = res.donors;
+    draw();
+   }
+  }).catch(() => {});
+ }
+}
+
+/* ---------- calendar widget setup page (ref image 3) ---------- */
+let deferredInstall = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
+function widMiniCalHTML(Y, M) {
+ const off = (new Date(Y, M, 1).getDay()) % 7; // Sun=0
+ const days = new Date(Y, M + 1, 0).getDate();
+ const weeks = Math.ceil((off + days) / 7);
+ const td = todayISO();
+ const hdrs = lang === 'en' ? ['S','M','T','W','T','F','S'] : lang === 'th' ? ['อา','จ','อ','พ','พฤ','ศ','ส'] : ['ອ','ຈ','ອ','ພ','ພຫ','ສ','ສ'];
+ let h = `<div class="wid-mg">${hdrs.map((w, i) => `<span class="wh${i === 0 ? ' sun' : i === 6 ? ' sat' : ''}">${esc(w)}</span>`).join('')}`;
+ for (let i = 0; i < weeks * 7; i++) {
+  const d = new Date(Y, M, 1 - off + i), iso = isoOf(d), l = lunarOf(iso), dow = d.getDay();
+  const ev = eventsOn(iso).length > 0, ph = !!(l && l.phra);
+  const cls = `wd${d.getMonth() !== M ? ' ot' : ''}${dow === 0 || dow === 6 ? ' we' : ''}${ph ? ' ph' : ''}${ev ? ' ev' : ''}${iso === td ? ' td' : ''}`;
+  h += `<span class="${cls}">${d.getDate()}</span>`;
+ }
+ return h + '</div>';
+}
+function openWidgetPage() {
+ let pg = $('#widPage');
+ if (!pg) { pg = document.createElement('div'); pg.className = 'page'; pg.id = 'widPage'; document.body.appendChild(pg); pushH({ pg: 1 }); stack.push({ close: () => pg.remove() }); }
+ let sz = LS.get('widSz', '4x2');
+ if (!['4x2', '4x4', '2x2'].includes(sz)) sz = '4x2';
+ const draw = () => {
+  const tdISO = todayISO(), td = dOf(tdISO), Y = td.getFullYear(), M = td.getMonth();
+  const l = lunarOf(tdISO), isPh = !!(l && l.phra);
+  const np = nextPhra(isoN(dnum(tdISO) + 1)), npD = np ? dOf(np) : null, npL = np ? lunarOf(np) : null;
+  const upcoming = calUpcoming(3);
+  let prevHTML = '';
+  if (sz === '2x2') {
+   prevHTML = `<div class="wid-2x2"><div class="w2d">${td.getDate()}</div><div class="w2m">${esc(GM[lang][M])} ${Y}</div><div class="w2l">${esc(l ? lunarTxt(l, tdISO) : WD[lang][td.getDay()])}</div>${npD ? `<div class="wid-next" style="margin-top:10px"><b>🌸 ${esc(t('widNextPhra'))}</b><small>${npD.getDate()} ${esc(GM[lang][npD.getMonth()])}</small></div>` : ''}</div>`;
+  } else {
+   prevHTML = `<div class="wid-4x2">
+     <div class="wid-mini">${widMiniCalHTML(Y, M)}</div>
+     <div class="wid-r">
+      <div class="wid-r-top"><div><b>${td.getDate()} ${esc(GM[lang][M])}</b><small>${esc(t(isPh ? 'widIsPhra' : 'widNoPhra'))}</small></div><span class="wid-plus">+</span></div>
+      ${npD ? `<div class="wid-next"><b>🌸 ${esc(t('widNextPhra'))}</b><small>${npD.getDate()} ${esc(GM[lang][npD.getMonth()])}${npL ? ': ' + esc(lunarTxt(npL, np)) : ''}</small></div>` : ''}
+     </div>
+    </div>
+    ${sz === '4x4' && upcoming.length ? `<div class="wid-4x4-list">${upcoming.map(e => { const ed = dOf(e.date); return `<div class="wid-4x4-it"><b>${esc(evName(e))}</b><span>${ed.getDate()} ${esc(GM[lang][ed.getMonth()])}</span></div>`; }).join('')}</div>` : ''}`;
+  }
+  pg.innerHTML = `<header><button class="ib" id="widBack">${IC.back}</button><h1>${esc(t('widTitle'))}</h1><span style="width:44px"></span></header>
+   <div class="wid-wrap">
+    <div class="wid-pills">
+     <button type="button" class="wid-pill ${sz === '4x2' ? 'on' : ''}" data-ws="4x2">${sz === '4x2' ? '✓ ' : ''}${esc(t('widMid'))}</button>
+     <button type="button" class="wid-pill ${sz === '4x4' ? 'on' : ''}" data-ws="4x4">${sz === '4x4' ? '✓ ' : ''}${esc(t('widLg'))}</button>
+     <button type="button" class="wid-pill ${sz === '2x2' ? 'on' : ''}" data-ws="2x2">${sz === '2x2' ? '✓ ' : ''}${esc(t('widSm'))}</button>
+    </div>
+    <div class="wid-prev" id="widPrev">${prevHTML}</div>
+    <div class="wid-acts">
+     <button type="button" class="wid-pin" id="widPin">${IC.pin}<span>${esc(t('widPin'))}</span></button>
+     <div class="wid-sub2">
+      <button type="button" id="widGuide">${IC.help}<span>${esc(t('widGuide'))}</span></button>
+      <button type="button" id="widSync">${IC.sync}<span>${esc(t('widSync'))}</span></button>
+     </div>
+    </div>
+    <div class="wid-fh">${esc(t('widFeatH'))}</div>
+    <div class="wid-feat"><span class="wid-feic">🌸</span><div><b>${esc(t('widF1'))}</b><small>${esc(t('widF1S'))}</small></div></div>
+    <div class="wid-feat"><span class="wid-feic">🎉</span><div><b>${esc(t('widF2'))}</b><small>${esc(t('widF2S'))}</small></div></div>
+    <div class="wid-feat"><span class="wid-feic">🔴</span><div><b>${esc(t('widF3'))}</b><small>${esc(t('widF3S'))}</small></div></div>
+    <div class="wid-feat"><span class="wid-feic">📅</span><div><b>${esc(t('widF4'))}</b><small>${esc(t('widF4S'))}</small></div></div>
+   </div>`;
+  pg.querySelector('#widBack').onclick = () => history.back();
+  pg.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => { sz = b.dataset.ws; LS.set('widSz', sz); draw(); });
+  pg.querySelector('#widPrev').onclick = () => openCal('month', Y, M);
+  const showGuide = () => {
+   const s = sheet(`<h2>${esc(t('widGuideT'))}</h2><p style="white-space:pre-line;line-height:1.8;color:var(--tx2);font-size:15px">${esc(t('widGuideBody'))}</p><button type="button" class="btn pri" id="wgCal">${IC.cal} ${esc(t('openCal'))}</button><button type="button" class="btn" id="wgC">${esc(t('close'))}</button>`);
+   s.q('#wgC').onclick = () => done(s);
+   s.q('#wgCal').onclick = () => { done(s); openCal('month', Y, M); };
+  };
+  pg.querySelector('#widGuide').onclick = showGuide;
+  pg.querySelector('#widPin').onclick = async () => {
+   if (deferredInstall) {
+    try { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; } catch (e) {}
+   } else showGuide();
+  };
+  pg.querySelector('#widSync').onclick = async () => {
+   await dailySync(false).catch(() => {});
+   syncAppNotis(true);
+   draw();
+  };
+ };
+ draw();
 }
 
 /* chat room: viewers write to the owner, the owner replies (Google Apps Script web app in the owner's account) */
@@ -4012,10 +4410,13 @@ window.addEventListener('offline', render);
 /* ---------- start ---------- */
 (async function start() {
  try { DL = new Set(await fkeys()); } catch (e) { DL = new Set(); }
+ applyTheme();
  applyTsz();
+ const nb = $('#notiBtn'); if (nb) nb.onclick = openNotisSheet;
  C = normalize(LS.get('cat', null) || defCat());
  render();
  await loadCatalog(); render();
+ try { syncAppNotis(false); } catch (e) {}
  try { restoreLast(); } catch (e) {}
  openHash();
  window.addEventListener('hashchange', openHash);

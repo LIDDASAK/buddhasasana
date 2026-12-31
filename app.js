@@ -2,7 +2,7 @@
 /* ພຸດທະສາສນາ / พุทธสาสนา — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.31-62';
+const VER = '2026.12.31-63';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -289,7 +289,7 @@ function langOf(str) {
  return lo >= th && lo >= en ? 'lo' : th >= en ? 'th' : 'en';
 }
 const bookLang = b => BLANG.includes(b.lang) ? b.lang : (langOf(b.t) || langOf(b.a) || 'lo');
-let catSel = LS.get('bkLang', 'lo'); if (!BLANG.includes(catSel)) catSel = 'lo';
+let catSel = LS.get('bkLang', 'lo');
 let favs = new Set(LS.get('favs', []));
 let pos = LS.get('pos', {});
 let DL = new Set();
@@ -509,7 +509,13 @@ async function verifyKey(k) {
 }
 function b64utf8(s) { const bin = atob(String(s).replace(/\s/g, '')); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); }
 async function ghCatalog() {
- try { const j = await gh('/contents/catalog.json?ref=' + LS.get('br', 'main')); return normalize(JSON.parse(b64utf8(j.content))); }
+ try {
+  const j = await gh('/contents/catalog.json?ref=' + LS.get('br', 'main'));
+  // Contents API omits file content above 1 MB; the Git Blob API returns the same file as base64.
+  const data = j.content ? j : await gh('/git/blobs/' + j.sha);
+  if (!data.content) throw new Error('GitHub: catalog content is unavailable');
+  return normalize(JSON.parse(b64utf8(data.content)));
+ }
  catch (e) { if (e.status === 404) return defCat(); throw e; }
 }
 /* Send one file to GitHub, reporting how much has gone up (big files take a while on a phone). */
@@ -1892,10 +1898,13 @@ let reo = false; // owner is rearranging books
 function rBooks() {
  if (reo) return; // keep the order the owner is dragging until they tap Done
  const cats = $('#cats');
- if (!BLANG.includes(catSel)) catSel = 'lo';
- cats.innerHTML = BLANG.map(l => `<button class="chip ${catSel === l ? 'on' : ''}" data-c="${l}">${esc(t(LANGK[l]))} <span class="cn">${C.books.filter(b => bookLang(b) === l).length}</span></button>`).join('');
+ if (!BLANG.includes(catSel) && !C.cats.some(c => c.id === catSel)) catSel = 'lo';
+ const customCats = C.cats.filter(c => !['lao', 'thai'].includes(c.id));
+ cats.innerHTML = BLANG.map(l => `<button class="chip ${catSel === l ? 'on' : ''}" data-c="${l}">${esc(t(LANGK[l]))} <span class="cn">${C.books.filter(b => bookLang(b) === l).length}</span></button>`).join('') +
+  customCats.map(c => `<button class="chip ${catSel === c.id ? 'on' : ''}" data-c="${esc(c.id)}">${esc(nm(c.name))} <span class="cn">${C.books.filter(b => b.cat === c.id).length}</span></button>`).join('') +
+  (owner ? `<button class="chip" data-c="+" aria-label="${esc(t('manageCats'))}" title="${esc(t('manageCats'))}">＋</button>` : '');
  const q = ($('#bq').value || '').trim().toLowerCase();
- const list = C.books.filter(b => q ? (b.t + ' ' + (b.a || '')).toLowerCase().includes(q) : bookLang(b) === catSel);
+ const list = C.books.filter(b => q ? (b.t + ' ' + (b.a || '')).toLowerCase().includes(q) : BLANG.includes(catSel) ? bookLang(b) === catSel : b.cat === catSel);
  const body = $('#bBody');
  const own = owner ? `<button class="row" data-impb="1"><span class="ic">${IC.globe}</span><span class="tt"><b>${esc(t('impBk'))}</b><small>${esc(t('impBkS'))}</small></span><span class="chev">${IC.chev}</span></button>` : '';
  if (!C.books.length) { body.innerHTML = own + emptyHTML('noBooks'); return; }
@@ -2167,10 +2176,13 @@ async function bookForm(id) {
  let type = b ? b.type : 'pdf';
  let langSet = !!(b && BLANG.includes(b.lang)); const bl0 = b ? bookLang(b) : catSel;
  const langOpts = BLANG.map(l => `<option value="${l}" ${bl0 === l ? 'selected' : ''}>${esc(t(LANGK[l]))}</option>`).join('');
+ const selectedCat = b && b.cat ? b.cat : (C.cats.some(c => c.id === catSel && !['lao', 'thai'].includes(c.id)) ? catSel : '');
+ const catOpts = '<option value="">—</option>' + C.cats.map(c => `<option value="${esc(c.id)}" ${selectedCat === c.id ? 'selected' : ''}>${esc(nm(c.name))}</option>`).join('');
  const s = sheet(`<h2>${esc(t(b ? 'editBook' : 'addBook'))}</h2>
   <div class="fld"><label>${esc(t('title'))} *</label><input id="fT" value="${esc(b ? b.t : '')}"></div>
   <div class="fld"><label>${esc(t('author'))}</label><input id="fA" value="${esc(b ? b.a || '' : '')}"></div>
   <div class="fld"><label>${esc(t('bkLang'))}</label><select id="fC">${langOpts}</select><div class="note">${esc(t('langAuto'))}</div></div>
+  <div class="fld"><label>${esc(t('category'))}</label><select id="fCat">${catOpts}</select></div>
   <div class="fld"><label>${esc(t('kind'))}</label><div class="seg" id="fK"><button data-k="pdf">${esc(t('kPdf'))}</button><button data-k="text">${esc(t('kText'))}</button><button data-k="link">${esc(t('kLink'))}</button></div></div>
   <div class="fld" id="kpdf">${fileBox('fP', t('pickPdf'), 'application/pdf,.pdf')}${b && b.type === 'pdf' ? `<div class="note">${esc(t('keepFile'))}</div>` : ''}</div>
   <div class="fld" id="ktext"><label>${esc(t('text'))}</label><textarea id="fX"></textarea><div class="note" id="fXn"></div></div>
@@ -2215,15 +2227,16 @@ async function bookForm(id) {
    try { auto = await pdfCover(pf || await blobOf(b.file)); } catch (e) { auto = null; }
    busy(false);
   }
-  const fields = { t: title, a: s.q('#fA').value.trim() }, pick = s.q('#fC').value, guess = langOf(title) || langOf(fields.a) || 'lo';
+  const fields = { t: title, a: s.q('#fA').value.trim() }, pick = s.q('#fC').value, chosenCat = s.q('#fCat').value, guess = langOf(title) || langOf(fields.a) || 'lo';
   const langFix = BLANG.includes(pick) && pick !== guess ? pick : null;
-  catSel = BLANG.includes(pick) ? pick : guess; LS.set('bkLang', catSel); $('#bq').value = ''; // show the shelf the book lands on
+  catSel = chosenCat && !['lao', 'thai'].includes(chosenCat) && C.cats.some(c => c.id === chosenCat) ? chosenCat : BLANG.includes(pick) ? pick : guess; LS.set('bkLang', catSel); $('#bq').value = ''; // show the shelf the book lands on
   done(s);
   await save(c => {
    const files = [];
    let x = id ? c.books.find(y => y.id === id) : null;
    if (!x) { x = { id: id || uid(), added: Date.now() }; c.books.push(x); }
    Object.assign(x, fields); if (langFix) x.lang = langFix; else delete x.lang;
+   if (chosenCat) x.cat = chosenCat; else delete x.cat;
    const oldFile = x.file;
    if (type === 'pdf') {
     if (pf) { x.file = 'files/books/' + x.id + '-' + Date.now().toString(36) + '.pdf'; files.push({ path: x.file, blob: pf, name: pf.name }); }
@@ -4352,7 +4365,7 @@ function calNotice() {
 }
 
 $('#bq').oninput = rBooks; $('#aq').oninput = rAudio;
-$('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === '+') { catsSheet(); return; } if (!BLANG.includes(b.dataset.c)) return; catSel = b.dataset.c; LS.set('bkLang', catSel); rBooks(); };
+$('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === '+') { catsSheet(); return; } if (!BLANG.includes(b.dataset.c) && !C.cats.some(c => c.id === b.dataset.c)) return; catSel = b.dataset.c; LS.set('bkLang', catSel); rBooks(); };
 $('#bBody').onclick = e => { if (reo || reoJust) { e.preventDefault(); return; } const st = e.target.closest('[data-set]'); if (st) { openSet(st.dataset.set); return; } if (e.target.closest('[data-impb]')) { iaBooks(); return; } const b = e.target.closest('[data-b]'); if (b) openBookId(b.dataset.b); };
 /* owner: press and hold a book, then drag it to a new place, like icons on a phone's home screen */
 let reoJust = false, reoDrag = null, reoTimer = 0, reoStart = null;

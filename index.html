@@ -847,6 +847,9 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 .rd-pk.on{border-color:var(--gold);background:rgba(231,194,74,.16);color:var(--gold2)}
 .rd-col{width:36px;height:36px;border-radius:50%;border:3px solid transparent}
 .rd-col.on{border-color:#fff;box-shadow:0 0 0 2px var(--gold)}
+#medPage{position:fixed;inset:0;z-index:90;background:var(--bg)}
+#medFrame{display:block;width:100%;height:100%;border:0}
+body.medOpen{overflow:hidden}
 </style>
 </head>
 <body>
@@ -892,8 +895,9 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
   <button data-tab="audio"><i><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></i><span data-t="audio"></span></button>
   <button data-tab="books"><i><svg viewBox="0 0 24 24"><path d="M21 5c-1.1-.4-2.3-.5-3.5-.5-1.9 0-4 .4-5.5 1.5-1.4-1.1-3.6-1.5-5.5-1.5S2.5 4.9 1 6v14.6c0 .3.3.5.5.5h.3c1.4-.7 3.3-1.1 4.7-1.1 1.9 0 4.1.4 5.5 1.5 1.4-.9 3.8-1.5 5.5-1.5 1.6 0 3.3.3 4.7 1.1h.3c.3 0 .5-.3.5-.5V6c-.6-.4-1.2-.7-2-1zm0 13.5c-1.1-.3-2.3-.5-3.5-.5-1.7 0-4.1.6-5.5 1.5V8c1.4-.9 3.8-1.5 5.5-1.5 1.2 0 2.4.1 3.5.5z"/></svg></i><span data-t="books"></span></button>
   <button data-tab="yt"><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 14.5v-9l6 4.5z"/></svg></i><span data-t="yt"></span></button>
-  <a href="https://kansongkan7777-wq.github.io/dhammawong/samadhi.html" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2"/><path d="M10 9h4l1.5 5.5 3.5 2a2 2 0 0 1-1 3.5H6a2 2 0 0 1-1-3.5l3.5-2z"/></svg></i><span data-t="meditation">ສະມາທິ</span></a>
+  <button data-tab="meditation"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2"/><path d="M10 9h4l1.5 5.5 3.5 2a2 2 0 0 1-1 3.5H6a2 2 0 0 1-1-3.5l3.5-2z"/></svg></i><span data-t="meditation">ສະມາທິ</span></button>
 </nav>
+<div id="medPage" class="hide" role="dialog" aria-modal="true" aria-label="Meditation"><iframe id="medFrame" title="Meditation" allow="screen-wake-lock"></iframe></div>
 <div id="toast" class="hide"></div>
 <div id="busy" class="hide"><div><i></i><span id="busyT"></span></div></div>
 <script src="vendor/qrcode.js"></script>

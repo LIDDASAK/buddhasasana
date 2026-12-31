@@ -2,7 +2,7 @@
 /* ພຸດທະສາສນາ / พุทธสาสนา — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.28-58';
+const VER = '2026.12.31-60';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -646,7 +646,28 @@ function searchAllHTML(q) {
  return h || `<div class="empty">${esc(t('noFound'))}</div>`;
 }
 function playTrackIn(id) { const tr = C.tracks.find(x => x.id === id); if (!tr) return; const l = tracksOf(tr.al); playQueue(l.length ? l : [tr], Math.max(0, l.findIndex(x => x.id === id))); }
-function goTab(k) { tab = k; LS.set('tab', tab); render(); window.scrollTo(0, 0); }
+function goTab(k) {
+ if (k === 'meditation') {
+  LS.set('lang', lang);
+  const page = $('#medPage'), frame = $('#medFrame');
+  page.setAttribute('aria-label', t('meditation'));
+  frame.title = t('meditation');
+  frame.src = 'samadhi.html';
+  page.classList.remove('hide');
+  document.body.classList.add('medOpen');
+  frame.focus();
+  return;
+ }
+ tab = k; LS.set('tab', tab); render(); window.scrollTo(0, 0);
+}
+window.addEventListener('message', e => {
+ const frame = $('#medFrame');
+ if (e.origin !== location.origin || e.source !== frame.contentWindow || e.data !== 'dw-sm-close') return;
+ $('#medPage').classList.add('hide');
+ document.body.classList.remove('medOpen');
+ frame.removeAttribute('src');
+ $('nav [data-tab="meditation"]').focus();
+});
 function homeClick(e) {
  const g = s => e.target.closest(s);
  let x;

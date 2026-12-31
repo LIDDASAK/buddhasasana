@@ -2,7 +2,7 @@
 /* ພຸດທະສາສນາ / พุทธสาสนา — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.31-63';
+const VER = '2027.01.01-64';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -852,21 +852,32 @@ function openRdCat(catId) {
  pg._redraw = draw;
  draw();
 }
-function formatRdBody(raw) {
+function formatRdBody(raw, longBook = false) {
+ const cleanHtml = value => String(value)
+  .replace(/<\/(?:p|div)>\s*<(?:p|div)[^>]*>/gi, '\n')
+  .replace(/<br\s*\/?>/gi, '\n')
+  .replace(/<\/?(?:p|div)[^>]*>/gi, '\n')
+  .replace(/<[^>]+>/g, '')
+  .replace(/&nbsp;/gi, ' ')
+  .replace(/&amp;/gi, '&')
+  .replace(/&lt;/gi, '<')
+  .replace(/&gt;/gi, '>')
+  .replace(/&quot;/gi, '"')
+  .replace(/&#39;/gi, "'");
  let txt = String(raw || '');
- if (/<\/?(?:p|div|br)\b|&nbsp;/i.test(txt)) {
-  txt = txt
-   .replace(/<\/(?:p|div)>\s*<(?:p|div)[^>]*>/gi, '\n')
-   .replace(/<br\s*\/?>/gi, '\n')
-   .replace(/<\/?(?:p|div)[^>]*>/gi, '\n')
-   .replace(/<[^>]+>/g, '')
-   .replace(/&nbsp;/gi, ' ')
-   .replace(/&amp;/gi, '&')
-   .replace(/&lt;/gi, '<')
-   .replace(/&gt;/gi, '>')
-   .replace(/&quot;/gi, '"')
-   .replace(/&#39;/gi, "'");
+ if (longBook) {
+  const htmlBlocks = txt.match(/<(?:p|div)\b[^>]*>[\s\S]*?<\/(?:p|div)>/gi);
+  const blocks = htmlBlocks || txt.split(/\r?\n\s*\r?\n/);
+  const rows = blocks.map((block, index) => {
+   const text = cleanHtml(block).replace(/\s+/g, ' ').trim();
+   if (!text) return '';
+   const centered = /text-align\s*:\s*center/i.test(block);
+   const heading = /<(?:strong|h[1-6])\b/i.test(block) || /^\d+\s*\./.test(text) && (centered || !htmlBlocks) || !htmlBlocks && index === 0;
+   return heading ? `<h3 class="rr-long-h">${esc(text)}</h3>` : `<p class="rr-long-p">${esc(text)}</p>`;
+  }).filter(Boolean).join('');
+  return `<div class="rr-long">${rows}</div>`;
  }
+ if (/<\/?(?:p|div|br)\b|&nbsp;/i.test(txt)) txt = cleanHtml(txt);
  const lines = txt.replace(/\r\n?/g, '\n').split('\n');
  while (lines.length && !lines[0].trim()) lines.shift();
  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
@@ -959,7 +970,7 @@ function openRdReader(itemId, onChange) {
     </div>
    </div>
    <div class="rr-scroll" id="rrScroll">
-    <div class="rr-body" id="rrBody" data-al="${align}" style="${bodyStyle()}">${formatRdBody(item.body)}</div>
+    <div class="rr-body" id="rrBody" data-al="${align}" style="${bodyStyle()}">${formatRdBody(item.body, item.id === 'rimy9un9kk8n0i')}</div>
    </div>
    <div class="rr-bar">
     <div class="rr-auto">
